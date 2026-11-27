@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+check-logs/
+issues/
+.tls/
+.env
+.env.*
+.opencode-v2/
+*.log
+.DS_Store
