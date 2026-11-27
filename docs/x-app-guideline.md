@@ -1,7 +1,7 @@
 # x-app guideline (outline for review)
 
 Status: outline, 2026-11-27. The full text comes after the user approves the outline.
-Base: `/Users/you/git_repo/x-browser/docs/x-app-guideline.md` (2026-11-21, from x-editor, x-pdf, x-habit).
+Base: x-browser `docs/x-app-guideline.md` (2026-11-21, from x-editor, x-pdf, x-habit).
 New input: a review of all four apps on 2026-11-27, x-browser included.
 Marks: Kept = the section stays as it is. Changed = the section changes. New = the section or rule is new.
 

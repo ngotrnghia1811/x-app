@@ -1,7 +1,7 @@
 # Replacement method (outline for review)
 
 Status: outline, 2026-11-27. The full text comes after the user approves the outline.
-Source: the x-browser way, `/Users/you/git_repo/x-browser/docs/arc-features.md` (Q-A 1.5).
+Source: the x-browser way, x-browser `docs/arc-features.md` (Q-A 1.5).
 Goal: turn one target app into an x-app that does the same daily jobs with less disk and RAM.
 
 ## Phase 1. Intake
