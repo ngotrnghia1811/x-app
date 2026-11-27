@@ -2,6 +2,13 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-27 Unit P4 Question bank
+
+- Write `docs/question-bank.md` with six sections: intake, inventory, baseline and budget, walk, data import, unit loop (Q-A 3.4).
+  - The walk section has one entry for each feature flag.
+- The user kept the guideline at 479 lines and confirmed the defaults G1 to G5 and M1 to M5 (Q-A 3.1, Q-A 3.2, Q-A 3.3).
+- Not verified: no new app has used the bank yet. The first trial is P9.
+
 ## 2026-11-27 Units P2 and P3 Guideline, lessons and method (full text)
 
 - Write `docs/x-app-guideline.md` from all four apps (Q-A 2.2). The pitfalls and the app differences go to `docs/lessons.md` (Q-A 2.2).
