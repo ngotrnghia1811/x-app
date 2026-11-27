@@ -2,6 +2,16 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-27 Units P2 and P3 Guideline, lessons and method (full text)
+
+- Write `docs/x-app-guideline.md` from all four apps (Q-A 2.2). The pitfalls and the app differences go to `docs/lessons.md` (Q-A 2.2).
+  - Add the kit defaults: exact version pins, port blocks from 17100, `machines.json`, doc copies, the plain path (Q-A 2.3).
+  - Add the Linux AppImage, built on the Linux machine over SSH (Q-A 2.4).
+- Write `docs/replacement-method.md`: five phases, the oc2 path and the plain path (Q-A 1.5, Q-A 2.3).
+  - The use of each feature picks the rows of the walk (Q-A 2.1).
+- Main verification: a scan found no user path, no host name and no sentence over 20 words outside cites.
+- Not verified: the defaults that the agent chose inside the docs. The user reviews them in batch 3.
+
 ## 2026-11-27 Unit P1 Repo setup
 
 - Create the local git repo with no remote (Q-A 1.7).
