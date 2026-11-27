@@ -9,3 +9,4 @@ issues/
 .opencode-v2/
 *.log
 .DS_Store
+template/machines.json

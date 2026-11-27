@@ -2,6 +2,23 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-27 Unit P5.1 Template workspace and check library
+
+- Add the `template/` workspace of the skeleton app x-starter (Q-A 4.1, Q-A 4.2).
+  - Pin TypeScript 7.0.2, Vitest 5.1.1 and @types/node 26.6.6 exactly, from the x-browser pins (Q-A 2.3).
+  - `pnpm typecheck` checks the script library and the tests with `checkJs`.
+- Add `template/scripts/dev/cleanenv.sh`, adapted from x-pdf and x-browser. It unsets each `X_STARTER_*` variable and points the data and check folders into a new temp folder.
+- Add the check library in `template/scripts/lib/`, adapted from x-browser `scripts/lib/`.
+  - `check-lib.mjs`: the step report, the log in `check-logs/last-run/`, the process tracker and the guard loops.
+  - `guard-logic.mjs`: the real-data rule, the pid and start time rule, and the front-app focus rule from x-pdf.
+  - `ports.mjs`: free ports from the system, so no check uses a fixed port (Q-A 4.2).
+  - `machines.mjs`: read and validate `machines.json`. `template/machines.example.json` holds placeholders only (Q-A 1.3).
+- Add `template/AGENTS.md`, `template/CHANGES.md` and 7 Vitest test files. Ignore `template/machines.json` in the root `.gitignore` (Q-A 4.2).
+- Main verification: `pnpm typecheck` passed, and 34 tests passed in 7 files through `cleanenv.sh`.
+  - With the real-data rule turned off, 2 guard tests failed.
+  - The scan for personal detail and the exact pin scan found nothing.
+- Not verified: the focus watch on a real app, and the guard loops on Linux. The first check script in P5.2 runs them.
+
 ## 2026-11-27 Unit P4 Question bank
 
 - Write `docs/question-bank.md` with six sections: intake, inventory, baseline and budget, walk, data import, unit loop (Q-A 3.4).

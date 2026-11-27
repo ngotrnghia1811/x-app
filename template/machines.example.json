@@ -1,0 +1,6 @@
+{
+  "hubHost": "<hub-host>.local",
+  "macs": ["<ssh-name>"],
+  "linux": ["<ssh-name>"],
+  "lanInterface": "<lan-interface>"
+}
