@@ -52,11 +52,14 @@ export function logFileFor(script, root = ROOT) {
 /**
  * The step report of one check run. Each row prints "PASS|FAIL|SKIP name - detail".
  * finish() prints "PASS" or "FAIL: N step(s) failed" and gives the exit code. A SKIP counts as a failure (Q-A 3.2 G5).
+ * An OMIT row prints no row and adds no failure. finish() lists its detail on one line "Not verified: <detail>" (Q-A 6.4).
  * @param {{ logFile: string, print?: (line: string) => void }} options
  */
 export function createReporter({ logFile, print = console.log }) {
   let failed = 0
   let logOpen = false
+  /** @type {string[]} */
+  const notVerified = []
   /** @param {string} line */
   const logLine = (line) => {
     try {
@@ -78,12 +81,17 @@ export function createReporter({ logFile, print = console.log }) {
     logLine(line)
   }
   return {
-    /** @param {'PASS' | 'FAIL' | 'SKIP'} status @param {string} name @param {string} detail */
+    /** @param {'PASS' | 'FAIL' | 'SKIP' | 'OMIT'} status @param {string} name @param {string} detail */
     report(status, name, detail) {
+      if (status === 'OMIT') {
+        notVerified.push(detail)
+        return
+      }
       if (status !== 'PASS') failed += 1
       out(`${status} ${name} - ${detail}`)
     },
     finish() {
+      for (const detail of notVerified) out(`Not verified: ${detail}`)
       out(failed === 0 ? 'PASS' : `FAIL: ${failed} step(s) failed`)
       return failed === 0 ? 0 : 1
     },
@@ -211,11 +219,12 @@ export function startProcessGuard(tracker, forbidden) {
 
 /**
  * Watch the front app every FOCUS_TICK_MS (guideline section 9). macOS only: elsewhere stop() gives supported false.
- * Judge the result with focusVerdict from guard-logic.mjs.
+ * Judge the result with focusVerdict from guard-logic.mjs. Off macOS the verdict is OMIT, not a failure (Q-A 6.4).
  * @param {ProcessTracker} tracker
+ * @param {string} [platform] a value of process.platform. A test sets it.
  */
-export function startFocusWatch(tracker) {
-  if (process.platform !== 'darwin') return { stop: async () => ({ supported: false, samples: 0, hits: [], top: '' }) }
+export function startFocusWatch(tracker, platform = process.platform) {
+  if (platform !== 'darwin') return { stop: async () => ({ supported: false, samples: 0, hits: [], top: '' }) }
   /** @type {Map<string, number>} */
   const names = new Map()
   /** @type {string[]} */

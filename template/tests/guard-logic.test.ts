@@ -88,15 +88,27 @@ describe('front app watch rules', () => {
     expect(parseFrontApp('')).toBeNull()
   })
 
-  it('flags a check pid or a check app name', () => {
+  it('flags a front app whose pid belongs to the check', () => {
     expect(isFocusHit({ name: 'Finder', pid: 7 }, new Set([7]))).toBe(true)
-    expect(isFocusHit({ name: 'Electron', pid: 9 }, new Set())).toBe(true)
-    expect(isFocusHit({ name: 'Chromium', pid: 9 }, new Set())).toBe(true)
+    expect(isFocusHit({ name: 'Google Chrome for Testing', pid: 12 }, new Set([7, 12]))).toBe(true)
     expect(isFocusHit({ name: 'Finder', pid: 8 }, new Set([7]))).toBe(false)
   })
 
-  it('gives SKIP off macOS, FAIL on a hit or no sample, PASS when clean', () => {
-    expect(focusVerdict({ supported: false, samples: 0, hits: [], top: '' }).status).toBe('SKIP')
+  it('does not flag an app of the user that has a check app name (Q-A 6.3)', () => {
+    // The user works in a copy of Chrome or Electron while a check runs. Its pid is not a pid of the check.
+    expect(isFocusHit({ name: 'Google Chrome', pid: 9 }, new Set([7]))).toBe(false)
+    expect(isFocusHit({ name: 'Chromium', pid: 9 }, new Set())).toBe(false)
+    expect(isFocusHit({ name: 'Electron', pid: 9 }, new Set([7]))).toBe(false)
+  })
+
+  it('does not flag a front app with no pid', () => {
+    expect(isFocusHit({ name: 'Finder', pid: 0 }, new Set([0]))).toBe(false)
+  })
+
+  it('gives OMIT off macOS, FAIL on a hit or no sample, PASS when clean', () => {
+    const omitted = focusVerdict({ supported: false, samples: 0, hits: [], top: '' })
+    expect(omitted.status).toBe('OMIT')
+    expect(omitted.detail).toBe('focus on Linux (the watch needs macOS)')
     expect(focusVerdict({ supported: true, samples: 5, hits: ['Electron (pid 9) at 10:00:00.000'], top: 'Electron 5' }).status).toBe('FAIL')
     expect(focusVerdict({ supported: true, samples: 0, hits: [], top: '' }).status).toBe('FAIL')
     expect(focusVerdict({ supported: true, samples: 5, hits: [], top: 'Finder 5' }).status).toBe('PASS')

@@ -9,7 +9,7 @@ import path from 'node:path'
 /** @typedef {{ label: string, pid: number, file: string }} ForbiddenOpen */
 /** @typedef {{ samples: number, pids: number, files: number, opens: ForbiddenOpen[], error?: string }} GuardResult */
 /** @typedef {{ supported: boolean, samples: number, hits: string[], top: string }} FocusResult */
-/** @typedef {{ status: 'PASS' | 'FAIL' | 'SKIP', detail: string }} Verdict */
+/** @typedef {{ status: 'PASS' | 'FAIL' | 'SKIP' | 'OMIT', detail: string }} Verdict */
 
 export const APP_FOLDER = 'x-starter'
 
@@ -147,16 +147,13 @@ export function parseFrontApp(info) {
   return name || pid ? { name, pid } : null
 }
 
-// WHY the names: an app that runs from the repo shows as "Electron", and a test browser as "Chrome" or "Chromium"
-// (x-pdf scripts/check-desktop.mjs:114).
-const CHECK_APP_NAMES = /Electron|Chrome|Chromium/
-
 /**
- * A front app is a hit when its pid belongs to the check, or when its name is a check app name.
+ * A front app is a hit only when its pid belongs to the check (Q-A 6.3).
+ * WHY no app name: the user can work in a copy of Chrome or Electron while a check runs. A name rule failed the check for nothing.
  * @param {{ name: string, pid: number }} front @param {Set<number>} checkPids
  */
 export function isFocusHit(front, checkPids) {
-  return (front.pid > 0 && checkPids.has(front.pid)) || CHECK_APP_NAMES.test(front.name)
+  return front.pid > 0 && checkPids.has(front.pid)
 }
 
 /**
@@ -165,8 +162,8 @@ export function isFocusHit(front, checkPids) {
  * @returns {Verdict}
  */
 export function focusVerdict(watch) {
-  // WHY a SKIP: lsappinfo exists on macOS only. A SKIP counts as a failure, so a Mac-only check cannot pass elsewhere.
-  if (!watch.supported) return { status: 'SKIP', detail: 'the front app watch needs lsappinfo, which exists on macOS only' }
+  // WHY OMIT: lsappinfo exists on macOS only. The row is left out and listed under Not verified, so it is no failure (Q-A 6.4).
+  if (!watch.supported) return { status: 'OMIT', detail: 'focus on Linux (the watch needs macOS)' }
   const base = `${watch.samples} samples of the front app every 150 ms, ${watch.hits.length} with a check app in front. Front apps: ${watch.top}`
   if (watch.hits.length > 0) return { status: 'FAIL', detail: `${base}. First hits: ${watch.hits.slice(0, 3).join(' | ')}` }
   if (watch.samples === 0) return { status: 'FAIL', detail: 'the front app watch took no sample' }

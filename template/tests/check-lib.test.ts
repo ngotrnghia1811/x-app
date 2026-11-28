@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { checkDir, createReporter, logFileFor, ROOT, waitFor } from '../scripts/lib/check-lib.mjs'
+import { checkDir, createProcessTracker, createReporter, logFileFor, ROOT, startFocusWatch, waitFor } from '../scripts/lib/check-lib.mjs'
+import { focusVerdict } from '../scripts/lib/guard-logic.mjs'
 
 describe('step report', () => {
   it('prints one line per step and PASS at the end', () => {
@@ -23,6 +24,24 @@ describe('step report', () => {
     expect(lines).toEqual(['PASS a - ok', 'SKIP b - needs macOS', 'FAIL c - broken', 'FAIL: 2 step(s) failed'])
   })
 
+  it('leaves an OMIT row out, adds no failure and lists it under Not verified (Q-A 6.4)', () => {
+    const lines: string[] = []
+    const r = createReporter({ logFile: path.join(checkDir('report'), 'omit.log'), print: (line) => lines.push(line) })
+    r.report('PASS', 'a', 'ok')
+    r.report('OMIT', 'focus', 'focus on Linux (the watch needs macOS)')
+    expect(r.finish()).toBe(0)
+    expect(lines).toEqual(['PASS a - ok', 'Not verified: focus on Linux (the watch needs macOS)', 'PASS'])
+  })
+
+  it('still counts the other rows when a row is left out', () => {
+    const lines: string[] = []
+    const r = createReporter({ logFile: path.join(checkDir('report'), 'omit2.log'), print: (line) => lines.push(line) })
+    r.report('OMIT', 'focus', 'focus on Linux (the watch needs macOS)')
+    r.report('SKIP', 'b', 'no browser')
+    expect(r.finish()).toBe(1)
+    expect(lines.at(-1)).toBe('FAIL: 1 step(s) failed')
+  })
+
   it('writes each line to the log file with a time', () => {
     const logFile = path.join(checkDir('report'), 'nested', 'check-y.log')
     const r = createReporter({ logFile, print: () => {} })
@@ -36,6 +55,21 @@ describe('step report', () => {
   it('puts the log in check-logs/last-run/<script>.log', () => {
     expect(logFileFor('/any/scripts/check-app.mjs', '/repo')).toBe(path.join('/repo', 'check-logs', 'last-run', 'check-app.log'))
     expect(logFileFor('scripts/check-sync.mjs')).toBe(path.join(ROOT, 'check-logs', 'last-run', 'check-sync.log'))
+  })
+})
+
+describe('focus watch off macOS', () => {
+  it('gives an unsupported watch, and the report leaves its row out (Q-A 6.4)', async () => {
+    const tracker = createProcessTracker()
+    const watch = await startFocusWatch(tracker, 'linux').stop()
+    expect(watch.supported).toBe(false)
+    const verdict = focusVerdict(watch)
+    expect(verdict.status).toBe('OMIT')
+    const lines: string[] = []
+    const r = createReporter({ logFile: path.join(checkDir('report'), 'linux.log'), print: (line) => lines.push(line) })
+    r.report(verdict.status, 'focus', verdict.detail)
+    expect(r.finish()).toBe(0)
+    expect(lines).toEqual(['Not verified: focus on Linux (the watch needs macOS)', 'PASS'])
   })
 })
 
