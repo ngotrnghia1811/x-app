@@ -16,13 +16,22 @@ x-starter is the skeleton of a new x-app. `pnpm new-app` copies it and replaces 
 ## Stack
 
 - TypeScript, a pnpm workspace (`pnpm-workspace.yaml`) and Vitest (`docs/x-app-guideline.md`, section 3). Real data: `~/Library/Application Support/x-starter/` on the Mac, `~/.config/x-starter/` on Linux.
+- `packages/app`: the web app. Plain TypeScript and DOM, built with Vite. Data in Yjs, stored with y-indexeddb (Q-A 6.5).
+- `packages/hub`: the LAN hub, an own Node program. It imports nothing from `packages/app` (Q-A 6.6).
+  - Plain HTTP always. HTTPS starts only when `.tls/` holds the certificate. `pnpm cert` makes it with mkcert.
+  - One room `x-starter`. Another room name gets close code 4400. The room is freed 10 s after the last device leaves.
+  - The only fixed port is `PORT_BLOCK` in `packages/hub/src/config.ts`. `X_STARTER_HUB_PORT` and `X_STARTER_HUB_TLS_PORT` override it.
 
 ## Checks
 
 - Run `pnpm typecheck` and `pnpm test` after each code change. Run them through `scripts/dev/cleanenv.sh`, for example `scripts/dev/cleanenv.sh pnpm test`.
 - Build each check script on `scripts/lib/check-lib.mjs` and `scripts/lib/guard-logic.mjs`.
   - Each step prints `PASS`, `FAIL` or `SKIP name - detail`. A SKIP counts as a failure (Q-A 3.2).
-  - The guard fails a check that opens a file in the real data folder. The focus watch fails a check that takes the focus.
+  - The guard fails a check that opens a file in the real data folder. The focus watch fails a check that brings one of its own apps to the front (Q-A 6.3).
+  - Off macOS the focus row is left out and listed under "Not verified" (Q-A 6.4).
+- Run `scripts/dev/cleanenv.sh pnpm check:app` and `scripts/dev/cleanenv.sh pnpm check:sync` after a change to the app or the hub.
+  - Both use headless browsers only. Never set `headless: false` and never call `page.bringToFront()`.
+  - `scripts/lib/check-run.mjs` builds the app, starts a test hub on free ports and launches the browsers.
 
 ## Writing
 

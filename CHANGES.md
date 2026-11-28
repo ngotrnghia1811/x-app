@@ -2,6 +2,24 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-27 Unit P5.2 Web app and hub
+
+- Fix the focus rule in `template/scripts/lib/guard-logic.mjs`. Only a front app with a pid of the check counts (Q-A 6.3).
+  - Off macOS the focus row is left out of the report and listed under "Not verified" (Q-A 6.4).
+- Add `template/packages/hub`, adapted from the x-habit hub and the x-pdf idle unload (Q-A 6.6).
+  - Plain HTTP always, HTTPS only with a certificate in `.tls/`, one room `x-starter`, close code 4400, idle unload after 10 s.
+  - A setup page at `/setup` with the CA file, and `pnpm cert` with mkcert from PATH and a CAROOT outside the repo.
+  - The hub imports nothing from `packages/app`. A test scans every import.
+- Add `template/packages/app`, adapted from x-habit, x-pdf and x-editor (Q-A 6.5).
+  - Themes Light, Dark and System, with a token test and a 4.5 to 1 contrast test.
+  - One synced item list in Yjs with add, rename, delete and undo, Settings with search, and the own ask dialog.
+  - A service worker with the cache `x-starter-shell-<buildId>`. A new version waits for a tap on the update button.
+- Add `pnpm check:app` and `pnpm check:sync` with headless Chromium (touch) and WebKit at 1280 by 800.
+- Pin yjs 13.6.33, y-indexeddb 9.0.12, y-websocket 3.1.0, y-protocols 1.0.7, lib0 0.2.120, ws 8.22.2, tsx 4.23.15 and @types/ws 8.18.2 from x-habit. Pin Vite 8.3.8 and Playwright 1.61.0 from the guideline.
+- Main verification: `pnpm typecheck` passed. 143 tests passed in 17 files through `cleanenv.sh`. `check:app` and `check:sync` printed `PASS`.
+  - Break tests in a temp copy failed as planned for the focus, Linux, token, contrast, room name, app import and child env rules.
+- Not verified: the focus watch with a check app in front, HTTPS with a real certificate, an iPad or a phone, and Linux.
+
 ## 2026-11-27 Unit P5.1 Template workspace and check library
 
 - Add the `template/` workspace of the skeleton app x-starter (Q-A 4.1, Q-A 4.2).
