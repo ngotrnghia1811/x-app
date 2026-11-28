@@ -415,7 +415,8 @@ Harness rules:
   - Keep the check windows hidden or off every display.
   - Start Electron with the accessory activation policy and `showInactive()`.
   - Start an installed app with `open -g <app> --args --no-focus`. `open -g` alone still takes the focus.
-  - Sample the front app every 150 ms in `check:desktop`. Fail if a check app becomes the front app.
+  - Sample the front app every 150 ms in `check:desktop`. Fail if a check app becomes the front app. A check app is a process that the check itself started, known by its process id and start time. Never judge by the app name (Q-A 6.3).
+  - On Linux, leave this row out and list it under Not verified. The watch needs macOS (Q-A 6.4).
   - Count a process only while its start time stays the same. The system reuses process ids (x-browser CHANGES.md:182-185).
   - A check app exits fast in check mode. It ends when its check script dies (x-browser CHANGES.md:11, :182-185).
 - Never touch real data or real ports.
