@@ -6,11 +6,18 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "dev": "pnpm --filter @x-starter/app dev",
+    "build": "pnpm --filter @x-starter/app build",
+    "start": "pnpm --filter @x-starter/hub start",
+    "cert": "pnpm --filter @x-starter/hub cert",
+    "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r typecheck",
+    "test": "vitest run && pnpm -r test",
+    "check:app": "node scripts/check-app.mjs",
+    "check:sync": "node scripts/check-sync.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.6",
+    "playwright": "1.61.0",
     "typescript": "7.0.2",
     "vitest": "5.1.1"
   }
