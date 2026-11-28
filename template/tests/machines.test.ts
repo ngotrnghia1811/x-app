@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { checkDir, ROOT } from '../scripts/lib/check-lib.mjs'
 import { loadMachines } from '../scripts/lib/machines.mjs'
 
-const good = { hubHost: 'hub-box.local', macs: ['laptop'], linux: [], lanInterface: 'en0' }
+const good = { hubHost: 'hub-box.local', macs: ['laptop'], linux: [], lanInterface: 'lan0' }
 
 function write(data: unknown) {
   const file = path.join(checkDir('machines'), 'machines.json')
