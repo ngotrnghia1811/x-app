@@ -21,7 +21,8 @@ One entry for each unit, newest first. Each entry names the unit, the Q-A record
   - Break runs in temp copies failed as planned. They covered the new-app, port, setup and check:template rules.
   - Last code commit: a32f690.
 - Not verified: `check:template` with the pnpm store of the shell. The builder gave pnpm a temp store.
-  - Also not verified: Node 20, Linux, pnpm 10 or 11, a real target app and a row in the real port table.
+  - Also not verified: Node 20, Linux and pnpm 10 or 11.
+  - Also not verified: a real target app and a new row in the real port table.
 
 ## 2026-11-29 Unit P5.3 Mac app, install scripts and Linux build
 
