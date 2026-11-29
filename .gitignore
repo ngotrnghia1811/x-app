@@ -10,3 +10,4 @@ issues/
 *.log
 .DS_Store
 template/machines.json
+/pnpm-lock.yaml
