@@ -14,7 +14,7 @@ function dryRun(...args: string[]) {
   const home = checkDir('hub-home')
   const tools = checkDir('hub-tools')
   const calls = path.join(tools, 'launchctl-calls')
-  fs.writeFileSync(path.join(tools, 'launchctl'), `#!/bin/sh\necho "$@" >> '${calls}'\n`, { mode: 0o755 })
+  fs.writeFileSync(path.join(tools, 'launchctl'), `#!/usr/bin/env sh\necho "$@" >> '${calls}'\n`, { mode: 0o755 })
   const env = { ...process.env, HOME: home, PATH: `${tools}${path.delimiter}${process.env.PATH}` }
   const result = spawnSync('bash', [script, '--dry-run', ...args], { env, encoding: 'utf8' })
   return { ...result, home, written: fs.readdirSync(home), launchctl: fs.existsSync(calls) }
