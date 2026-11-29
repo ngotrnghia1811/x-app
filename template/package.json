@@ -15,7 +15,8 @@
     "check:app": "node scripts/check-app.mjs",
     "check:sync": "node scripts/check-sync.mjs",
     "check:desktop": "node scripts/check-desktop.mjs",
-    "build:desktop": "pnpm --filter @x-starter/app build && pnpm --filter @x-starter/desktop build"
+    "build:desktop": "pnpm --filter @x-starter/app build && pnpm --filter @x-starter/desktop build",
+    "install:mac": "node scripts/install-mac.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.6",
