@@ -79,7 +79,8 @@ describe('check folder', () => {
   })
 
   it('refuses a folder outside the temp folder of the system', () => {
-    expect(() => checkDir('x', { X_STARTER_CHECK_DIR: ROOT })).toThrow(/not in the temp folder/)
+    // WHY the top folder of the disk: a repo can lie in the temp folder, for example the sample app of check:template.
+    expect(() => checkDir('x', { X_STARTER_CHECK_DIR: path.parse(ROOT).root })).toThrow(/not in the temp folder/)
   })
 
   it('makes a new folder inside the cleanenv folder', () => {
