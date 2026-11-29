@@ -10,6 +10,7 @@
     "build": "pnpm --filter @x-starter/app build",
     "start": "pnpm --filter @x-starter/hub start",
     "cert": "pnpm --filter @x-starter/hub cert",
+    "setup": "node scripts/setup.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r typecheck",
     "test": "vitest run && pnpm -r test",
     "check:app": "node scripts/check-app.mjs",
