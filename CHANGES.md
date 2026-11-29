@@ -2,6 +2,27 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-29 Unit P5.3 Mac app, install scripts and Linux build
+
+- Add `template/packages/desktop`, adapted from the x-habit shell, x-editor `presentWindow` and the x-browser state file (Q-A 7.2).
+  - Safe window settings, one instance, and the app under `x-starter://app/` with a strict CSP.
+  - The app talks to a hub on `127.0.0.1` over plain HTTP.
+  - `presentWindow` shows every window. A test fails on another show or focus call. Check mode only records the call.
+  - The window state file has version 1. An older or unknown version is converted. A broken file stays as `.broken`.
+  - Build targets: an unsigned `.app` folder and a Linux AppImage.
+- Add `pnpm check:desktop`. It starts the real Electron app hidden and watched (Q-A 7.3).
+- Add `pnpm install:mac` with one backup and a rollback, adapted from x-habit and x-pdf (Q-A 7.4).
+- Add `install-hub-service.sh` with a plist template and `--dry-run` (Q-A 7.4).
+- Add `pnpm install:linux`. It builds the AppImage over SSH, writes the desktop entry and checks the start (Q-A 2.4, Q-A 7.4).
+- Change the web app for the Mac app: relative asset paths, the local hub address and no service worker.
+- Pin Electron 45.4.1 and electron-builder 26.18.0 from the guideline. Set the pnpm build allowance `electron-winstaller: false`.
+- Builder verification: `pnpm typecheck` passed. 232 tests passed in 25 files through `cleanenv.sh`.
+  - `check:desktop`, `check:app` and `check:sync` printed `PASS`. The hub service dry run exited 0.
+  - Break runs in a temp copy failed as planned. They covered the show ban, state conversion, backup and other rules.
+  - Last code commit: 7efbced.
+- Not verified: the electron-builder packaging, a real install, the hub service, SSH and Linux.
+  - Also not verified: a second Mac, the focus watch with a check app in front, and HTTPS.
+
 ## 2026-11-27 Unit P5.2 Web app and hub
 
 - Fix the focus rule in `template/scripts/lib/guard-logic.mjs`. Only a front app with a pid of the check counts (Q-A 6.3).

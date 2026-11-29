@@ -12,6 +12,9 @@ x-starter is the skeleton of a new x-app. `pnpm new-app` copies it and replaces 
 - Do not add a library without a measured reason and a license check. Pin each version exactly (Q-A 2.3).
 - Do not ask the user for a manual test that a script can do.
 - Do not push. The repo has no remote.
+- Do not install on a real machine from a test or a builder run (Q-A 7.4).
+  - Give `install:mac` a temp `--dest` or `--dry-run`. Run the hub service script with `--dry-run` only.
+  - Give `install:linux` a fake runner or `--dry-run`. Open no SSH to a real machine.
 
 ## Stack
 
@@ -21,6 +24,14 @@ x-starter is the skeleton of a new x-app. `pnpm new-app` copies it and replaces 
   - Plain HTTP always. HTTPS starts only when `.tls/` holds the certificate. `pnpm cert` makes it with mkcert.
   - One room `x-starter`. Another room name gets close code 4400. The room is freed 10 s after the last device leaves.
   - The only fixed port is `PORT_BLOCK` in `packages/hub/src/config.ts`. `X_STARTER_HUB_PORT` and `X_STARTER_HUB_TLS_PORT` override it.
+- `packages/desktop`: the Electron app for the Mac and Linux, adapted from x-habit (Q-A 7.2).
+  - It serves its own copy of the web build under the `x-starter` scheme.
+  - It talks to a hub on the same machine, on `127.0.0.1` over plain HTTP. The hub is its own process.
+  - Show a window only through `presentWindow` in `packages/desktop/src/main/window-present.ts`.
+  - A test fails on any other call that shows or focuses a window.
+  - For a new meaning of a state field, raise the version in `packages/desktop/src/main/state-file.ts`. Convert the old version there.
+- Install: `pnpm install:mac` builds the HEAD commit. `pnpm install:linux` builds the AppImage on the Linux machine (Q-A 2.4).
+  - `scripts/install-hub-service.sh` installs the hub as a background service of the Mac.
 
 ## Checks
 
@@ -32,6 +43,8 @@ x-starter is the skeleton of a new x-app. `pnpm new-app` copies it and replaces 
 - Run `scripts/dev/cleanenv.sh pnpm check:app` and `scripts/dev/cleanenv.sh pnpm check:sync` after a change to the app or the hub.
   - Both use headless browsers only. Never set `headless: false` and never call `page.bringToFront()`.
   - `scripts/lib/check-run.mjs` builds the app, starts a test hub on free ports and launches the browsers.
+- Run `scripts/dev/cleanenv.sh pnpm check:desktop` after a change to the desktop app or the web app.
+  - It starts the real app hidden, with `X_STARTER_CHECK_MODE=1`. A visible or focused window ends the check (Q-A 7.3).
 
 ## Writing
 
