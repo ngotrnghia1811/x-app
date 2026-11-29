@@ -66,6 +66,15 @@ export function isExcluded(entry) {
   return EXCLUDED.has(entry) || entry.startsWith('.env.') || entry.endsWith('.log')
 }
 
+/**
+ * The .gitignore of the new app. WHY: setup writes machines.json, and it holds the hosts of the user.
+ * The template .gitignore does not name it, because the .gitignore of x-app does that for template/.
+ * @param {string} text
+ */
+export function ignoreMachines(text) {
+  return text.split('\n').includes('machines.json') ? text : `${text.replace(/\n?$/, '\n')}machines.json\n`
+}
+
 // ---- Port blocks (docs/x-app-guideline.md section 3) ----
 
 /** The lines of a guideline text and the place of its port table. @param {string} guideline */

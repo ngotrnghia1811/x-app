@@ -26,6 +26,7 @@ function guidelineCopy() {
 function smallKit({ config = 'export const PORT_BLOCK = 17100\n' } = {}) {
   const root = path.join(tempFolder(), 'x-app')
   write(path.join(root, 'template', 'AGENTS.md'), '# x-starter\n\nabout\n\n## Docs\n\n- Copied in by new-app.\n')
+  write(path.join(root, 'template', '.gitignore'), 'node_modules/\n')
   write(path.join(root, 'template', 'packages', 'hub', 'src', 'config.ts'), config)
   for (const doc of DOC_FILES) write(path.join(root, 'docs', doc), fs.readFileSync(path.join(KIT_ROOT, 'docs', doc), 'utf8'))
   return root
@@ -164,6 +165,9 @@ describe('a full run', () => {
     assert.equal(git(folder, env, 'remote'), '')
     assert.equal(git(folder, env, 'ls-files').split('\n').length, files.length)
     assert.match(git(folder, env, 'ls-files', '-s', 'scripts/dev/cleanenv.sh'), /^100755 /)
+    // A filled machines file stays out of git (Q-A 9.4).
+    write(path.join(folder, 'machines.json'), '{}\n')
+    assert.equal(git(folder, env, 'status', '--porcelain'), '')
   })
 
   it('uses the folder next to the kit and the guideline of the kit by default', async () => {

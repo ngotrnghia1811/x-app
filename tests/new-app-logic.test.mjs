@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import {
-  addPortRow, checkName, checkTarget, checkTitle, chooseBlock, defaultTitle, editAgents, goalLine, isExcluded,
+  addPortRow, checkName, checkTarget, checkTitle, chooseBlock, defaultTitle, editAgents, goalLine, ignoreMachines, isExcluded,
   nameForms, newReadme, nextSteps, renameText, setPortBlock, usedBlocks,
 } from '../scripts/lib/new-app-logic.mjs'
 
@@ -112,6 +112,12 @@ describe('the copy filter', () => {
 
   it('leaves out the machines file and each TLS folder', () => {
     for (const entry of ['node_modules', 'dist', 'check-logs', 'release', '.opencode-v2', 'machines.json', '.tls', '.git']) assert.equal(isExcluded(entry), true, entry)
+  })
+
+  it('makes git ignore the machines file in the new app, once', () => {
+    assert.equal(ignoreMachines('node_modules/\n'), 'node_modules/\nmachines.json\n')
+    assert.equal(ignoreMachines('node_modules/'), 'node_modules/\nmachines.json\n')
+    assert.equal(ignoreMachines('machines.json\nnode_modules/\n'), 'machines.json\nnode_modules/\n')
   })
 
   it('keeps the files of the app', () => {

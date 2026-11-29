@@ -132,9 +132,11 @@ await step('docs', noSample, () => {
   if (missing.length > 0) throw new Error(`missing in docs/: ${missing.join(', ')}`)
   return DOC_FILES.join(', ')
 })
-await step('machines file', noSample, () => {
+await step('machines file', noSample, async () => {
   if (fs.existsSync(path.join(sample, 'machines.json'))) throw new Error('machines.json exists, but only setup writes it')
-  return 'machines.json does not exist'
+  const ignored = await run('git', ['check-ignore', '--quiet', 'machines.json'], { env: GIT_ENV })
+  if (ignored.code !== 0) throw new Error('git does not ignore machines.json in the sample')
+  return 'machines.json does not exist, and git ignores it'
 })
 await step('port block', noSample, () => {
   const config = fs.readFileSync(path.join(sample, 'packages', 'hub', 'src', 'config.ts'), 'utf8')
