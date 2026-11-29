@@ -1,9 +1,10 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { checkDir, ROOT, waitFor } from '../scripts/lib/check-lib.mjs'
+import { shellInput } from '../scripts/lib/install-core.mjs'
 import { desktopEntry, installAppImage, linuxPaths } from '../scripts/lib/linux-install.mjs'
 import { launchCheck, READY_LINE } from '../scripts/lib/linux-launch.mjs'
 import { EXIT_FAIL, EXIT_OFF, installLinux, isMachineOff, parseLinuxArgs } from '../scripts/lib/linux-phases.mjs'
@@ -81,6 +82,14 @@ describe('install-linux phases with a fake SSH runner', () => {
     }
     for (const text of ['Permission denied (publickey).', 'Host key verification failed.', 'Connection refused']) expect(isMachineOff(result(text)), text).toBe(false)
     expect(isMachineOff(result('timed out', 1))).toBe(false)
+  })
+
+  it('sends only scripts that bash can read', async () => {
+    const run = await install(['--host', 'box-a'])
+    for (const call of run.calls.filter((item) => !item.script.startsWith('copy '))) {
+      const check = spawnSync('bash', ['-n', '-s'], { input: shellInput(call.host, call.script), encoding: 'utf8' })
+      expect(check.status, `${check.stderr}\n${call.script}`).toBe(0)
+    }
   })
 
   it('runs nothing for --dry-run', async () => {

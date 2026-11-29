@@ -65,8 +65,13 @@ done
 echo QUIT=no`
 }
 
-/** WHY -g and --no-focus: "open -g" alone still takes the focus. @param {string} target */
-export const startScript = (target) => `open -g ${quote(target)} --args --no-focus && echo STARTED=yes`
+/**
+ * Start the installed app. WHY -g and --no-focus: "open -g" alone still takes the focus.
+ * WHY unset: "open" hands the variables of the shell to the app. The real app must see no X_STARTER_ variable.
+ * @param {string} target
+ */
+export const startScript = (target) => `for name in $(env | sed -n 's/^\\(X_STARTER_[A-Za-z0-9_]*\\)=.*/\\1/p'); do unset "$name"; done
+open -g ${quote(target)} --args --no-focus && echo STARTED=yes`
 
 /** @param {number[]} ports */
 export function hubListenScript(ports) {

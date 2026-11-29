@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import net from 'node:net'
 import os from 'node:os'
@@ -6,7 +6,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_HTTP_PORT, DEFAULT_HTTPS_PORT } from '../packages/hub/src/config'
 import { checkDir, ROOT, waitFor } from '../scripts/lib/check-lib.mjs'
-import { createRunner, mustRun } from '../scripts/lib/install-core.mjs'
+import { createRunner, mustRun, parseValues, shellInput } from '../scripts/lib/install-core.mjs'
 import { APP_ID, hubListenScript, installMac, isHubHost, parseMacArgs, quitScript, readHubPorts, runningScript, startScript } from '../scripts/lib/mac-phases.mjs'
 import { fakeRunner, out } from './fake-runner'
 
@@ -15,6 +15,8 @@ const tmp = path.join(os.tmpdir(), 'x-starter-install.abc')
 const bundles = path.join(os.tmpdir(), 'x-starter-bundle.abc')
 const dest = path.join(os.tmpdir(), 'x-starter-test-dest')
 const HEAD = '0123456789abcdef'
+// WHY: a Mac has both shells. Another system can lack zsh.
+const SHELLS = process.platform === 'darwin' ? ['bash', 'zsh'] : ['bash']
 
 // The answers of a healthy Mac. A test replaces the answer of one step.
 function answers(change: { name?: string; pids?: string; hub?: string; buildFails?: string } = {}) {
@@ -168,6 +170,10 @@ describe('the shell lines of a step', () => {
       const runner = createRunner()
       expect((await mustRun(runner, 'local', runningScript(program))).PIDS?.trim()).toBe(String(child.pid))
       expect((await mustRun(runner, 'local', runningScript(`${program}-other`))).PIDS).toBe('')
+      for (const shell of SHELLS) {
+        const found = spawnSync(shell, ['-s'], { input: shellInput('local', runningScript(program)), encoding: 'utf8' })
+        expect(parseValues(found.stdout).PIDS?.trim(), `${shell} ${found.stderr}`).toBe(String(child.pid))
+      }
       expect((await mustRun(runner, 'local', quitScript([child.pid ?? 0]))).QUIT).toBe('yes')
       await waitFor(() => child.exitCode !== null || child.signalCode !== null, Boolean, 5000, 'the child ends')
     } finally {
@@ -186,7 +192,31 @@ describe('the shell lines of a step', () => {
     }
   })
 
-  it('starts the app with both quiet switches', () => {
-    expect(startScript('/a/x-starter.app')).toContain("open -g '/a/x-starter.app' --args --no-focus")
+  // A fake "open" writes what it got. The real one never runs.
+  it('starts the app with both quiet switches and no X_STARTER_ variable', () => {
+    for (const shell of SHELLS) {
+      const tools = checkDir('open')
+      fs.writeFileSync(path.join(tools, 'open'), `#!/usr/bin/env sh\necho "$@" > '${tools}/args'\nenv > '${tools}/env'\n`, { mode: 0o755 })
+      const env = { ...process.env, PATH: `${tools}${path.delimiter}${process.env.PATH}`, X_STARTER_LEAK: 'a b', X_STARTER_CHECK_MODE: '1', KEPT: 'yes' }
+      const run = spawnSync(shell, ['-s'], { input: shellInput('local', startScript('/a/x-starter.app')), env, encoding: 'utf8' })
+      expect(run.stdout, `${shell} ${run.stderr}`).toContain('STARTED=yes')
+      expect(fs.readFileSync(path.join(tools, 'args'), 'utf8')).toBe('-g /a/x-starter.app --args --no-focus\n')
+      const seen = fs.readFileSync(path.join(tools, 'env'), 'utf8')
+      expect(seen).toContain('KEPT=yes')
+      expect(seen).not.toContain('X_STARTER_')
+    }
+  })
+
+  // A Mac over SSH runs the steps in zsh, this Mac in bash.
+  it('sends only scripts that both shells can read', async () => {
+    const run = await install(['--restart'], { pids: '41 ' }, true)
+    const scripts = run.calls.filter((call) => !call.script.startsWith('copy '))
+    expect(scripts.length).toBeGreaterThan(10)
+    for (const shell of SHELLS) {
+      for (const call of scripts) {
+        const check = spawnSync(shell, ['-n', '-s'], { input: shellInput(call.host, call.script), encoding: 'utf8' })
+        expect(check.status, `${shell}: ${check.stderr}\n${call.script}`).toBe(0)
+      }
+    }
   })
 })
