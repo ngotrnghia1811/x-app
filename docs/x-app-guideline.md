@@ -182,6 +182,7 @@ Data on disk:
 - Use `contextIsolation: true`, `nodeIntegration: false` and `sandbox: true`.
 - Use a single-instance lock.
 - Serve the app from a custom scheme such as `x-habit://app/`, with a strict CSP.
+- Let the Mac app talk to the hub of its own machine, at `127.0.0.1` over plain HTTP. A second Mac syncs through the web app in a browser, not through its own app. Revisit this after the first trial (Q-A 9.2).
 - Expose a narrow preload API. Accept IPC calls only from the page of the main window.
 - Bundle main and preload into single files, so the installed app needs no `node_modules`.
 - Use Vite `base: './'` for the Electron build.
