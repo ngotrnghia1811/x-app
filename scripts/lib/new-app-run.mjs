@@ -12,7 +12,7 @@ import {
 
 export const KIT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const KIT_GUIDELINE = path.join(KIT_ROOT, 'docs', 'x-app-guideline.md')
-// WHY both: on macOS a listener on one of these two addresses does not stop a test listen on the other.
+// WHY both: on macOS, a listener on one of these two addresses lets a test listen on the other.
 const PROBE_HOSTS = ['127.0.0.1', '0.0.0.0']
 // WHY: inside a git hook these name the repo of the hook. Git would then commit there, not in the new folder.
 const GIT_REPO_VARIABLES = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', 'GIT_OBJECT_DIRECTORY', 'GIT_NAMESPACE']

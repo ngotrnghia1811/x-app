@@ -79,7 +79,7 @@ describe('check folder', () => {
   })
 
   it('refuses a folder outside the temp folder of the system', () => {
-    // WHY the top folder of the disk: a repo can lie in the temp folder, for example the sample app of check:template.
+    // WHY the top folder of the disk: a repo can lie in the temp folder, as the sample of check:template does.
     expect(() => checkDir('x', { X_STARTER_CHECK_DIR: path.parse(ROOT).root })).toThrow(/not in the temp folder/)
   })
 
