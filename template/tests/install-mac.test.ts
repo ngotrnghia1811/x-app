@@ -42,7 +42,9 @@ function answers(change: { name?: string; pids?: string; hub?: string; buildFail
 async function install(argv: string[], change: Parameters<typeof answers>[0] = {}, real = false) {
   const fake = fakeRunner(answers(change))
   const lines: string[] = []
-  const options = parseMacArgs(['--dest', dest, ...argv])
+  // WHY: parseMacArgs refuses --dest with --restart (tested above). The fake runner needs both, so the helper sets restart after the parse.
+  const options = parseMacArgs(['--dest', dest, ...argv.filter((flag) => flag !== '--restart')])
+  options.restart = argv.includes('--restart')
   if (real) options.test = false
   const code = await installMac({ options, macs: ['laptop'], hubHost: 'hub-box.local', runner: fake.runner, root: ROOT, ports: [4100, 4101], log: (line) => lines.push(line) })
   const results = lines.filter((line) => line.startsWith('RESULT '))
@@ -55,8 +57,14 @@ const ran = (scripts: string[], part: string) => scripts.some((script) => script
 describe('install-mac options', () => {
   it('installs into the Applications folder, or into --dest as a test install', () => {
     expect(parseMacArgs([])).toMatchObject({ hosts: [], dest: '/Applications', test: false, restart: false, dryRun: false })
-    expect(parseMacArgs(['--dest', 'somewhere', '--restart', '--host', 'laptop'])).toMatchObject({ dest: path.resolve('somewhere'), test: true, restart: true, hosts: ['laptop'] })
+    expect(parseMacArgs(['--dest', 'somewhere', '--host', 'laptop'])).toMatchObject({ dest: path.resolve('somewhere'), test: true, restart: false, hosts: ['laptop'] })
+    expect(parseMacArgs(['--restart'])).toMatchObject({ dest: '/Applications', test: false, restart: true })
     expect(() => parseMacArgs(['--force'])).toThrow(/Unknown option/)
+  })
+
+  it('refuses --dest together with --restart, because a started test app would use the real data (Q-A 9.2)', () => {
+    expect(() => parseMacArgs(['--dest', 'somewhere', '--restart'])).toThrow(/not both/)
+    expect(() => parseMacArgs(['--restart', '--dest', 'somewhere'])).toThrow(/real data/)
   })
 
   it('reads the hub ports from the config of the hub', () => {

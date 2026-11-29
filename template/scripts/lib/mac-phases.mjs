@@ -19,7 +19,7 @@ export const MAC_HELP = `Usage: pnpm install:mac [--host <name>] [--dest <folder
 Build the HEAD commit and install ${BUNDLE}. Working-tree changes are not in the build. Commit first.
 The machines come from machines.json. "${LOCAL}" is this Mac. With no --host: this Mac and every name in "macs".
 --host <name>    Install on this machine only. Repeat it for more machines.
---dest <folder>  A test install into this folder, not into ${APPLICATIONS}.
+--dest <folder>  A test install into this folder, not into ${APPLICATIONS}. Not allowed with --restart.
 --restart        Quit the running app of the target, install, then start it without the focus.
 --dry-run        Print the steps and change nothing.
 One backup stays next to the app, ${BUNDLE}.previous. The app data stays unchanged.`
@@ -29,6 +29,8 @@ One backup stays next to the app, ${BUNDLE}.previous. The app data stays unchang
 /** @param {string[]} argv @returns {MacOptions} */
 export function parseMacArgs(argv) {
   const flags = parseFlags(argv, ['--host', '--dest', '--restart', '--dry-run'])
+  // WHY: a started test app uses the real data folder of the app, because the data folder does not depend on the install folder (Q-A 9.2).
+  if (flags.dest && flags.restart) throw new Error('Use --restart or --dest, not both. A test app that starts would use the real data of the app.')
   return { ...flags, dest: flags.dest ? path.resolve(flags.dest) : APPLICATIONS, test: flags.dest !== '' }
 }
 
