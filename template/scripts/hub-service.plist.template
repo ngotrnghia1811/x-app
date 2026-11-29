@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>__LABEL__</string>
+	<!-- WHY full paths: launchd gives a process a short PATH, and no shell finds node for it.
+	     The install script finds node at install time. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>__NODE__</string>
+		<string>--import</string>
+		<string>__TSX__</string>
+		<string>__REPO__/packages/hub/src/server.ts</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>__REPO__</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<!-- WHY KeepAlive: launchd starts the hub again after a crash. The uninstall option removes the job. -->
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>__LOG__</string>
+	<key>StandardErrorPath</key>
+	<string>__LOG__</string>
+</dict>
+</plist>
