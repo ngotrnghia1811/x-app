@@ -9,6 +9,14 @@ describe('hub address (guideline 4.2)', () => {
     expect(hubUrl(page('https:', 'hub.example:4101'), true)).toBe('wss://hub.example:4101/sync')
   })
 
+  it('uses the hub that the Mac app names for its own page', () => {
+    expect(hubUrl(page('x-starter:', 'app'), true, '127.0.0.1:4100')).toBe('ws://127.0.0.1:4100/sync')
+    expect(hubUrl(page('x-starter:', 'app'), true)).toBeNull()
+    expect(hubUrl(page('x-starter:', 'other'), true, '127.0.0.1:4100')).toBeNull()
+    // A page from the hub keeps its own address.
+    expect(hubUrl(page('http:', 'hub.example:4100'), true, '127.0.0.1:4101')).toBe('ws://hub.example:4100/sync')
+  })
+
   it('is off in the dev server, with ?hub=off, and on other schemes', () => {
     expect(hubUrl(page('http:', 'hub.example:4100'), false)).toBeNull()
     expect(hubUrl(page('http:', 'hub.example:4100', '?hub=off'), true)).toBeNull()

@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r typecheck",
     "test": "vitest run && pnpm -r test",
     "check:app": "node scripts/check-app.mjs",
-    "check:sync": "node scripts/check-sync.mjs"
+    "check:sync": "node scripts/check-sync.mjs",
+    "build:desktop": "pnpm --filter @x-starter/app build && pnpm --filter @x-starter/desktop build"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

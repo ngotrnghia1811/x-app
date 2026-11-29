@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { CACHE_PREFIX, serviceWorkerSource } from '../../build/service-worker-source.ts'
-import { type ContainerLike, type PageLike, type RegistrationLike, UPDATE_CHECK_MS, UPDATE_LABEL, UpdateWatch, updateText, type WorkerLike, wireUpdateChecks } from './app-update.ts'
+import { type ContainerLike, type PageLike, type RegistrationLike, UPDATE_CHECK_MS, UPDATE_LABEL, UpdateWatch, updatesWanted, updateText, type WorkerLike, wireUpdateChecks } from './app-update.ts'
 
 // The fakes are adapted from x-habit packages/app/src/ui/app-update.test.ts.
 class Events {
@@ -137,6 +137,13 @@ describe('the update state (guideline 4.3)', () => {
     expect(updateText('ready')).toBe(UPDATE_LABEL)
     expect(updateText('none')).toMatch(/newest/)
     expect(updateText(null)).toMatch(/No offline copy/)
+  })
+})
+
+describe('the Mac app', () => {
+  it('uses no service worker, because the install script updates it', () => {
+    expect(updatesWanted(undefined)).toBe(true)
+    expect(updatesWanted({ hubHost: '127.0.0.1:4100' })).toBe(false)
   })
 })
 

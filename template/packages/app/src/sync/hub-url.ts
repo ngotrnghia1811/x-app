@@ -16,8 +16,10 @@ export interface PageLocation {
 // - WHY the page origin: the code holds no host name and no port (guideline 4.2).
 // - WHY off in the Vite dev server: its origin is no hub.
 // - "?hub=off" turns sync off for one page load.
-export function hubUrl(location: PageLocation, production: boolean): string | null {
+// - The Mac app serves its own copy of the page under x-starter://app. Its preload API names the hub of this machine (Q-A 7.2, E1).
+export function hubUrl(location: PageLocation, production: boolean, desktopHub?: string): string | null {
   if (new URLSearchParams(location.search).get('hub') === 'off' || !production) return null
+  if (location.protocol === 'x-starter:' && location.host === 'app') return desktopHub ? `ws://${desktopHub}/sync` : null
   if (location.protocol === 'https:') return `wss://${location.host}/sync`
   if (location.protocol === 'http:') return `ws://${location.host}/sync`
   return null

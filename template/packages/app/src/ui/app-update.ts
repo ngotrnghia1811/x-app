@@ -27,6 +27,9 @@ export interface PageLike {
   addEventListener(type: 'visibilitychange', listener: () => void): void
 }
 
+// The Mac app has its own copy of the page and updates through the install script. It uses no service worker.
+export const updatesWanted = (desktop: unknown): boolean => !desktop
+
 export type UpdateState = 'none' | 'ready' | 'updating'
 
 export class UpdateWatch {

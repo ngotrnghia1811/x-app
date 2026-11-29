@@ -1,4 +1,6 @@
 packages:
   - "packages/*"
+# WHY false: electron-winstaller builds Windows installers only. Its install script is not needed.
 allowBuilds:
+  electron-winstaller: false
   esbuild: true

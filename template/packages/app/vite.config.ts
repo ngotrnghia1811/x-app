@@ -84,6 +84,8 @@ function buildCommit(): string {
 const PACKAGE = JSON.parse(readFileSync(path.join(HERE, 'package.json'), 'utf8')) as { version: string }
 
 export default defineConfig({
+  // WHY relative asset paths: the Mac app loads the same build from its own files (guideline 4.4).
+  base: './',
   plugins: [appShell()],
   define: {
     __X_STARTER_VERSION__: JSON.stringify(PACKAGE.version),

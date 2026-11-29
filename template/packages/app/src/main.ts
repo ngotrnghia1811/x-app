@@ -4,7 +4,7 @@ import { CACHE_PREFIX } from '../build/service-worker-source.ts'
 import { DB_NAME, ItemsDoc, ROOM_NAME } from './data/items-doc.ts'
 import { hubUrl, SYNC_WORDS } from './sync/hub-url.ts'
 import { RoomLink } from './sync/room-link.ts'
-import { UpdateWatch, updateText, wireUpdateChecks } from './ui/app-update.ts'
+import { UpdateWatch, updatesWanted, updateText, wireUpdateChecks } from './ui/app-update.ts'
 import { askOk } from './ui/ask-dialog.ts'
 import { fitMenu, menuHtml, wireCardMenu } from './ui/card-menu.ts'
 import { ItemList } from './ui/item-list.ts'
@@ -115,7 +115,7 @@ async function start(): Promise<void> {
   items.onChange(draw)
   draw()
 
-  const url = hubUrl(location, import.meta.env.PROD)
+  const url = hubUrl(location, import.meta.env.PROD, window.xStarterDesktop?.hubHost)
   const link = url ? new RoomLink(items.doc, ROOM_NAME, url) : null
   const drawSync = (): void => {
     syncLabel.textContent = SYNC_WORDS[link?.state ?? 'off']
@@ -134,7 +134,7 @@ async function start(): Promise<void> {
 
   // The offline copy and the update button (guideline 4.3). A service worker needs a secure context.
   // WHY a secure context check: on plain HTTP over the LAN the browser has no service worker.
-  if (import.meta.env.PROD && window.isSecureContext && 'serviceWorker' in navigator) {
+  if (import.meta.env.PROD && updatesWanted(window.xStarterDesktop) && window.isSecureContext && 'serviceWorker' in navigator) {
     const reg = await navigator.serviceWorker.register('/service-worker.js')
     watch = new UpdateWatch(reg, navigator.serviceWorker, () => location.reload())
     const drawUpdate = (): void => {

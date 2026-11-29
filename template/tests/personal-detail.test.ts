@@ -12,7 +12,8 @@ const RULES: { name: string, pattern: RegExp }[] = [
   { name: 'email address', pattern: new RegExp(String.raw`[A-Za-z0-9._%+-]+` + '@' + String.raw`[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}`) },
 ]
 // WHY .tls: it holds a private key. No test reads it (guideline 4.5).
-const SKIP = new Set(['node_modules', 'check-logs', '.git', '.tls', 'pnpm-lock.yaml'])
+// WHY release: electron-builder writes the packed app there. It holds the files of Electron.
+const SKIP = new Set(['node_modules', 'check-logs', 'release', '.git', '.tls', 'pnpm-lock.yaml'])
 
 function textFiles(dir: string): string[] {
   const out: string[] = []
