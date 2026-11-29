@@ -146,6 +146,15 @@ describe('install-mac phases with a fake runner', () => {
     expect(ran(run.scripts('local'), `rm -rf '${tmp}'`)).toBe(true)
   })
 
+  it('gives each Mac a RESULT line when the commit cannot be bundled', async () => {
+    const fake = fakeRunner(() => ({ code: 13, stderr: 'bundle failed' }))
+    const lines: string[] = []
+    const code = await installMac({ options: parseMacArgs(['--dest', dest]), macs: ['laptop'], hubHost: 'hub-box.local', runner: fake.runner, root: ROOT, ports: [4100], log: (line) => lines.push(line) })
+    expect(code).toBe(1)
+    expect(lines).toEqual(['RESULT local: FAIL - source: bundle failed', 'RESULT laptop: FAIL - source: bundle failed'])
+    expect(fake.calls).toHaveLength(1)
+  })
+
   it('runs nothing for --dry-run', async () => {
     const run = await install(['--dry-run'])
     expect(run.code).toBe(0)

@@ -1,7 +1,7 @@
 // @ts-check
 // The phases of install-linux for each Linux machine (Q-A 2.4). Adapted from x-editor scripts/install-fleet.mjs.
 // The AppImage is built on the Linux machine over SSH. Phases: preflight, sync, build, install, launch check, cleanup.
-import { BUILD_MS, buildScript, checkPreflight, isWorkFolder, lastLines, LOCAL, makeSource, mustRun, parseFlags, parseValues, pickHosts, PREFLIGHT, quote, removeFolderScript, resultLine, syncSource } from './install-core.mjs'
+import { BUILD_MS, buildScript, checkPreflight, isWorkFolder, lastLines, LOCAL, mustRun, parseFlags, parseValues, pickHosts, PREFLIGHT, quote, removeFolderScript, resultLine, sourceForRun, syncSource } from './install-core.mjs'
 import { APPIMAGE } from './linux-install.mjs'
 
 // The exit codes: 0 all machines passed, 1 a machine failed, 3 no failure but a machine was off.
@@ -129,8 +129,8 @@ export async function installLinux(ctx) {
     }
     return 0
   }
-  const source = await makeSource(runner, ctx.root)
-  log(`Source: commit ${source.head.slice(0, 7)}.${source.changes > 0 ? ' The working tree has changes. They are not in this build.' : ''}`)
+  const source = await sourceForRun(runner, ctx.root, hosts, log)
+  if (!source) return EXIT_FAIL
   const seen = new Set()
   try {
     for (const host of hosts) {

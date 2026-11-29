@@ -166,6 +166,21 @@ git bundle create "$FOLDER/source.bundle" HEAD || { rm -rf "$FOLDER"; exit 13; }
   return { head, prefix, changes: Number(changes), folder, bundle: `${folder}/source.bundle` }
 }
 
+/**
+ * makeSource for a run. A failure gives each machine its RESULT line and null.
+ * @param {Runner} runner @param {string} root @param {string[]} hosts @param {(line: string) => void} log
+ */
+export async function sourceForRun(runner, root, hosts, log) {
+  try {
+    const source = await makeSource(runner, root)
+    log(`Source: commit ${source.head.slice(0, 7)}.${source.changes > 0 ? ' The working tree has changes. They are not in this build.' : ''}`)
+    return source
+  } catch (error) {
+    for (const host of hosts) log(resultLine(host, `FAIL - source: ${error instanceof Error ? error.message : String(error)}`))
+    return null
+  }
+}
+
 /** The tools of a machine and a new temp folder on it. */
 export const PREFLIGHT = `echo "NODE=$(node --version)"
 echo "PNPM=$(pnpm --version)"

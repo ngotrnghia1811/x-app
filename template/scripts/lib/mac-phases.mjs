@@ -4,7 +4,7 @@
 // The install never touches the app data.
 import path from 'node:path'
 import {
-  APP_NAME, BUILD_MS, buildScript, checkPreflight, isWorkFolder, lastLines, LOCAL, makeSource, mustRun, parseFlags, pickHosts, PREFLIGHT, quote, removeFolderScript, resultLine, syncSource,
+  APP_NAME, BUILD_MS, buildScript, checkPreflight, isWorkFolder, lastLines, LOCAL, mustRun, parseFlags, pickHosts, PREFLIGHT, quote, removeFolderScript, resultLine, sourceForRun, syncSource,
 } from './install-core.mjs'
 
 // The appId of packages/desktop/package.json.
@@ -200,8 +200,8 @@ export async function installMac(ctx) {
     }
     return 0
   }
-  const source = await makeSource(runner, ctx.root)
-  log(`Source: commit ${source.head.slice(0, 7)}.${source.changes > 0 ? ' The working tree has changes. They are not in this build.' : ''}`)
+  const source = await sourceForRun(runner, ctx.root, hosts, log)
+  if (!source) return 1
   let failed = 0
   try {
     for (const host of hosts) {
