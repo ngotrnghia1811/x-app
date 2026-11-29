@@ -2,6 +2,27 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-29 Unit P7 new-app script and check:template
+
+- Add `pnpm new-app <name>` in a new root `package.json` with no dependency (Q-A 9.3).
+  - It copies `template/` and 3 docs into `../<name>`. It renames x-starter, X_STARTER and X Starter.
+  - It makes one first commit on `main` with no remote. It installs and starts nothing.
+  - Flags: `--dest`, `--title`, `--target` and `--guideline`. An existing folder or a folder inside x-app stops it.
+  - It takes the first free port block from 17100 and adds the row to the port table (Q-A 9.4).
+  - A new app ignores `machines.json` in git.
+- Add `pnpm run setup` to the skeleton. It writes `machines.json` from questions or flags (Q-A 9.4).
+  - In pnpm 12.4.1, `pnpm setup` ran the command of pnpm itself and changed a shell file in a temp home.
+  - So the texts say `pnpm run setup`. The script name stays `setup`.
+- Add `pnpm check:template`. It makes the sample x-sample in a temp folder and runs its checks (Q-A 9.4).
+  - It covers the former unit P8.
+- Fix a template test that failed for a repo in the temp folder.
+- Builder verification: `pnpm test` passed 47 tests in the root. `pnpm typecheck` passed in `template/`.
+  - 247 template tests passed through `cleanenv.sh`. `check:app`, `check:sync` and `check:template` printed `PASS`.
+  - Break runs in temp copies failed as planned. They covered the new-app, port, setup and check:template rules.
+  - Last code commit: a32f690.
+- Not verified: `check:template` with the pnpm store of the shell. The builder gave pnpm a temp store.
+  - Also not verified: Node 20, Linux, pnpm 10 or 11, a real target app and a row in the real port table.
+
 ## 2026-11-29 Unit P5.3 Mac app, install scripts and Linux build
 
 - Add `template/packages/desktop`, adapted from the x-habit shell, x-editor `presentWindow` and the x-browser state file (Q-A 7.2).

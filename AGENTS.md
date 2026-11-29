@@ -1,6 +1,6 @@
 # x-app
 
-x-app is a kit to build a personal replacement for an app that you use now. It holds the family guideline, the replacement method, the question bank and, later, a runnable skeleton with a new-app script (Q-A 1.2).
+x-app is a kit to build a personal replacement for an app that you use now. It holds the family guideline, the replacement method, the question bank, a runnable skeleton and a new-app script (Q-A 1.2).
 
 ## Never
 
@@ -15,13 +15,21 @@ x-app is a kit to build a personal replacement for an app that you use now. It h
 
 ## Stack
 
-- Today the repo holds documents only. The skeleton in `template/` follows docs/x-app-guideline.md, section 3.
+- `template/` is the skeleton app x-starter. It follows docs/x-app-guideline.md, section 3.
+- `scripts/` holds `pnpm new-app` and `pnpm check:template` (Q-A 9.3, Q-A 9.4). `tests/` holds their `node:test` tests.
+- The root `package.json` has no dependency. Keep it so. pnpm writes a root lockfile on a run, and git ignores it.
 - Devices: Mac Electron app, iPad and phone web app over HTTPS from a LAN hub, and a Linux build. Each part is optional (Q-A 1.4).
 
 ## Checks
 
-- Once `template/` exists, run its `pnpm typecheck` and `pnpm test` after each code change.
-- A check runs out of the user's sight and never touches real user data. Use `scripts/dev/cleanenv.sh`.
+- After a change in `template/`, run `pnpm typecheck` and `pnpm test` in that folder.
+- After a change in `scripts/` or `tests/`, run `pnpm test` in the root.
+- After a change in `template/`, `scripts/` or a copied doc, run `pnpm check:template` in the root (Q-A 9.4).
+  - It makes the sample app x-sample in a temp folder. It installs it and runs its checks in headless browsers.
+  - It writes `check-logs/last-run/check-template.log`.
+- A test never changes `docs/x-app-guideline.md`. Give `new-app` a temp copy with `--guideline`.
+- A check runs out of the user's sight and never touches real user data.
+  - Run each check through `template/scripts/dev/cleanenv.sh`, for example `template/scripts/dev/cleanenv.sh pnpm check:template`.
 
 ## Writing
 
@@ -33,7 +41,7 @@ x-app is a kit to build a personal replacement for an app that you use now. It h
 
 ## Guidelines
 
-- `docs/x-app-guideline.md`: the rules for every x-app (philosophy, stack, architecture, UI, size, repo, process, checks, install). Code: `template/**`.
+- `docs/x-app-guideline.md`: the rules for every x-app (philosophy, stack, architecture, UI, size, repo, process, checks, install). Code: `template/**`, `scripts/**`.
 - `docs/lessons.md`: the incidents behind the guideline rules, and how the four apps differ (Q-A 2.2). Code: none.
 - `docs/replacement-method.md`: the five phases that turn a target app into an x-app (intake, inventory, baseline, walk, data import), with the oc2 path and the plain path (Q-A 2.1, Q-A 2.3). Code: none.
 - `docs/question-bank.md`: the standard questions of a new app, by method phase and by feature flag (Q-A 3.4). Code: none.

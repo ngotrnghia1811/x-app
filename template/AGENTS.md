@@ -1,6 +1,6 @@
 # x-starter
 
-x-starter is the skeleton of a new x-app. `pnpm new-app` copies it and replaces x-starter, X_STARTER and X Starter with the new name (Q-A 4.2).
+x-starter is the skeleton of a new x-app. `pnpm new-app` copies it and replaces x-starter, X_STARTER and X Starter with the new name (Q-A 4.2, Q-A 9.3).
 
 ## Never
 
@@ -30,6 +30,8 @@ x-starter is the skeleton of a new x-app. `pnpm new-app` copies it and replaces 
   - Show a window only through `presentWindow` in `packages/desktop/src/main/window-present.ts`.
   - A test fails on any other call that shows or focuses a window.
   - For a new meaning of a state field, raise the version in `packages/desktop/src/main/state-file.ts`. Convert the old version there.
+- Machines: `pnpm run setup` writes `machines.json` from questions or flags (`scripts/setup.mjs`, Q-A 9.4).
+  - Type `run`. `pnpm setup` can run the setup command of pnpm itself, which changes your shell file.
 - Install: `pnpm install:mac` builds the HEAD commit. `pnpm install:linux` builds the AppImage on the Linux machine (Q-A 2.4).
   - `scripts/install-hub-service.sh` installs the hub as a background service of the Mac.
 

@@ -21,6 +21,7 @@ The incidents behind many rules, and a table of how the four apps differ, are in
   - Plain path: any coding agent. Decisions go to `docs/decisions.md` with numbers such as D 3.2. The plan goes to `docs/plan.md` (Q-A 2.3).
 - `pnpm new-app <name>` makes a new app repo from `template/`. It copies this file, the method and the question bank into the new repo (Q-A 2.3).
   - The new app owns its copy. It can change a rule with a reason in its ADR.
+  - Section 12 lists the flags and the next steps.
 
 ## 1. What an x-app is
 
@@ -471,8 +472,15 @@ Harness rules:
 ## 12. Checklist for a new x-app
 
 1. Run `pnpm new-app <name>` in the x-app repo. It makes the repo, runs `git init`, picks the port block and copies the docs.
+   - The name starts with `x-` and uses lowercase letters, digits and single hyphens (Q-A 9.3).
+   - The new folder is `../<name>` next to x-app. `--dest <folder>` sets another folder. An existing folder stops the script.
+   - `--title "<Display Name>"` sets the display name. `--target "<app>"` names the app to replace in the goal line.
+   - It adds a row to the port table of section 3. Commit that row in x-app.
+   - `--guideline <file>` names another file that holds the table. Tests use it.
+   - It makes one first commit and no remote. It installs and starts nothing (Q-A 9.3, Q-A 9.4).
 2. Follow `docs/replacement-method.md`: intake, inventory, baseline, walk, data import.
-3. Fill `machines.json` from the intake answers.
+3. Run `pnpm install`, then `pnpm run setup`. It writes `machines.json` from the intake answers (Q-A 9.4).
+   - Always type `run`. `pnpm setup` can run the setup command of pnpm itself, which changes your shell file.
 4. Run the version survey. Store the reference. Check licenses.
 5. Build the risk spike. Run it on the real device.
 6. Write the ADR with the baseline and the budget. Draw the architecture diagram.
