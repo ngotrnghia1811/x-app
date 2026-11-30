@@ -2,6 +2,25 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-30 Export script and five public copies (P11.1)
+
+- Add `pnpm export:public` (Q-A 2:1.2, Q-A 2:1.3, Q-A 2:1.5, Q-A 2:2.2). It makes one public copy of each app in `../x-public/<app>`.
+  - It reads `git archive HEAD` of each app, so uncommitted work stays out and the source repo is never written.
+  - It drops the private folders and token files, replaces the personal words and adds an MIT `LICENSE`.
+  - It makes a new git repo with one commit, branch `main`, the owner as author and no remote.
+  - It scans the copy for every scrub word, in file names, text files and binary files. A hit stops the export of that app.
+  - Flags: `--only <app>`, `--out`, `--scrub`, `--src` and `--dry-run`.
+- The personal words live in a local JSON file outside the kit, by default `../x-public/scrub.local.json`. The kit holds none of them, also not in the tests.
+  - The file holds `replace`, `scan`, `keep` and `owner`. The replace list runs longest word first.
+- Files: `scripts/export-public.mjs`, `scripts/lib/export-core.mjs`, `scripts/lib/export-run.mjs`, `tests/export-core.test.mjs` and `tests/export-cli.test.mjs`.
+- Add the public repo list and a short "Publish the apps" part to `README.md`. The README names the owner as `<owner>`. The export writes the real login into the x-app copy only.
+- Last commit before this entry: 3c49e0e.
+- Checked after the job: root `pnpm test` passed 87 tests (49 old, 38 new). A real export of all five apps ended with 0 scrub hits.
+  - Each copy has one commit, a `LICENSE` and no remote. `pnpm install`, `pnpm typecheck` and `pnpm test` passed in each copy.
+  - `pnpm check:template` passed in the x-app copy.
+- Open point: a plain grep for the login of the owner finds the `LICENSE` line and the README links in each copy. The `keep` list allows exactly these lines.
+- Not verified: all images except 5 x-editor screenshots, packaging, window checks, Linux, and a run on a machine other than this Mac.
+
 ## 2026-11-29 README figures and app pages
 
 - Add three figures in `docs/figures/` and show them in `README.md` (Q-A 11.4). A Claude bridge job wrote them.
