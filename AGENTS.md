@@ -45,3 +45,5 @@ x-app is a kit to build a personal replacement for an app that you use now. It h
 - `docs/lessons.md`: the incidents behind the guideline rules, and how the four apps differ (Q-A 2.2). Code: none.
 - `docs/replacement-method.md`: the five phases that turn a target app into an x-app (intake, inventory, baseline, walk, data import), with the oc2 path and the plain path (Q-A 2.1, Q-A 2.3). Code: none.
 - `docs/question-bank.md`: the standard questions of a new app, by method phase and by feature flag (Q-A 3.4). Code: none.
+- `docs/apps/`: the four app pages, read-only summaries of the sibling repos (Q-A 11.4). Code: none.
+- `docs/figures/`: the figures of `README.md` (Q-A 11.4). Code: none.

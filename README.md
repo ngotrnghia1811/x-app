@@ -29,10 +29,12 @@ The owner built four x-apps before this kit. Each one is its own repo, next to t
 
 | App | Replaces |
 |---|---|
-| x-editor | Notion |
-| x-pdf | GoodNotes |
-| x-browser | Arc |
-| x-habit | no named app (its own habit tracker design) |
+| [x-editor](docs/apps/x-editor.md) | Notion |
+| [x-pdf](docs/apps/x-pdf.md) | GoodNotes |
+| [x-browser](docs/apps/x-browser.md) | Arc |
+| [x-habit](docs/apps/x-habit.md) | no named app (its own habit tracker design) |
+
+Each app has a short page in `docs/apps/`.
 
 This kit collects what the four apps taught.
 `docs/lessons.md` holds the incidents behind each rule, and a table of how the four apps differ.
@@ -46,6 +48,8 @@ This repo reads the four apps as references. It never writes to them.
 - `docs/lessons.md`: the incidents behind the rules, and how the four apps differ.
 - `docs/replacement-method.md`: the five phases that turn a target app into an x-app.
 - `docs/question-bank.md`: the standard questions that the agent asks you, phase by phase.
+- `docs/apps/`: a short page for each of the four apps.
+- `docs/figures/`: the figures of this README, as SVG files.
 - `template/`: the skeleton app, named x-starter. Every new app starts as a copy of it.
   - `packages/app`: the web app.
   - `packages/hub`: the sync hub.
@@ -57,6 +61,8 @@ This repo reads the four apps as references. It never writes to them.
 The root `package.json` has no dependencies. You need Node 20.19 or newer, and pnpm.
 
 ## Start a new app
+
+![The steps from the new-app command to your agent](docs/figures/start-a-new-app.svg)
 
 Say that you want your own replacement for Notion. Run this at the root of x-app:
 
@@ -101,6 +107,8 @@ Then hand the new repo to your agent. Ask it to read `AGENTS.md` and to follow `
 Its first questions are the intake questions from `docs/question-bank.md`.
 
 ## How the method works
+
+![The five phases of the method, then the build](docs/figures/five-phases.svg)
 
 The method turns your target app into a design for your x-app. It has five phases, in this order:
 
@@ -149,6 +157,8 @@ Each step prints `PASS`, `FAIL` or `SKIP`. A `SKIP` counts as a failure.
 The checks run in headless browsers or hidden windows, so they never take the focus from you.
 
 ## Devices
+
+![The hub, the devices and the parts of one app](docs/figures/parts-and-devices.svg)
 
 Each device is optional. Use the ones that you have.
 

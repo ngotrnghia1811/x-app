@@ -2,6 +2,18 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-29 README figures and app pages
+
+- Add three figures in `docs/figures/` and show them in `README.md` (Q-A 11.4). A Claude bridge job wrote them.
+  - They show how to start a new app, the five phases, and the parts and devices of one app.
+  - Each one is a hand-written SVG file under 6 KB. No library made them.
+  - The device figure draws no link from Linux to the hub. The template desktop app syncs only with a local hub.
+- Add a short page for each of the four apps in `docs/apps/` (Q-A 11.4). The README table links to them.
+  - The facts come from files in each app repo and from the x-app docs. The app repos stayed read-only.
+- Add 2 lines to the Guidelines section of `AGENTS.md`.
+- Last commit before this entry: faba7f6.
+- Not verified: how a Markdown viewer shows the figures, and each app feature in a running app.
+
 ## 2026-11-29 README for people
 
 - Rewrite `README.md` in plain words for the owner and any new user (Q-A 10.5). An aki-human-write job wrote it.
