@@ -36,7 +36,7 @@ The owner built four x-apps before this kit. Each one is its own repo, next to t
 
 Each app has a short page in `docs/apps/`.
 
-The public repos, where `ngotrnghia1811` is the GitHub login of the owner:
+The public repos of the owner:
 
 - https://github.com/ngotrnghia1811/x-editor
 - https://github.com/ngotrnghia1811/x-pdf
