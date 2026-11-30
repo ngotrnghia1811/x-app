@@ -1,5 +1,5 @@
 // @ts-check
-// The pure part of "pnpm run setup": the flags and the answers become the content of machines.json (Q-A 9.4).
+// The pure part of "pnpm machines": the flags and the answers become the content of machines.json (Q-A 9.4).
 // The checks of the fields are those of machines.mjs. The code never guesses a host.
 import { parseMachines } from './machines.mjs'
 
@@ -61,7 +61,7 @@ export async function askMissing(given, ask) {
  * @returns {import('./machines.mjs').Machines}
  */
 export function checkMachines({ hubHost = '', macs = [], linux = [], lanInterface = '' }) {
-  if (!hubHost) throw new Error('setup needs the hub host. Give --hub-host, or run setup without --yes.')
-  if (!lanInterface) throw new Error('setup needs the network interface. Give --lan-interface, or run setup without --yes.')
+  if (!hubHost) throw new Error('machines needs the hub host. Give --hub-host, or run it without --yes.')
+  if (!lanInterface) throw new Error('machines needs the network interface. Give --lan-interface, or run it without --yes.')
   return parseMachines(JSON.stringify({ hubHost, macs, linux, lanInterface }), 'machines.json')
 }

@@ -151,7 +151,7 @@ describe('a full run', () => {
 
     const files = filesOf(folder)
     assert.ok(files.length > 100, String(files.length))
-    const stale = files.filter((file) => !file.startsWith(`docs${path.sep}`) && /x-starter|X_STARTER|X Starter/.test(`${file}\n${read(folder, file)}`))
+    const stale = files.filter((file) => !file.startsWith(`docs${path.sep}`) && /x-starter|X_STARTER|X Starter|xStarter|X-Starter/.test(`${file}\n${read(folder, file)}`))
     assert.deepEqual(stale, [])
     assert.deepEqual(files.filter((file) => /(^|\/)(node_modules|dist|check-logs|machines\.json)(\/|$)/.test(file)), [])
     assert.equal(JSON.parse(read(folder, 'package.json')).name, 'x-demo')

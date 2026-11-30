@@ -1,6 +1,6 @@
 // @ts-check
-// "pnpm run setup": write machines.json from questions or from flags (Q-A 9.4). Git ignores the file.
-// Type "run": "pnpm setup" is a command of pnpm itself, and it changes the shell file of the user.
+// "pnpm machines": write machines.json from questions or from flags (Q-A 9.4, Q-A 10.2). Git ignores the file.
+// WHY not "setup": "pnpm setup" is a command of pnpm itself, and it changes the shell file of the user.
 // Flags: --hub-host <name>.local, --mac <ssh-name> and --linux <ssh-name> (repeat both), --lan-interface <name>,
 // --yes (ask nothing), --force (write over an old machines.json).
 import fs from 'node:fs'
@@ -8,11 +8,11 @@ import path from 'node:path'
 import readline from 'node:readline/promises'
 import { parseArgs } from 'node:util'
 import { ROOT } from './lib/check-lib.mjs'
-import { answersFromFlags, askMissing, checkMachines, SETUP_OPTIONS } from './lib/setup-logic.mjs'
+import { answersFromFlags, askMissing, checkMachines, SETUP_OPTIONS } from './lib/machines-setup-logic.mjs'
 
 const file = path.join(ROOT, 'machines.json')
 
-/** @param {import('./lib/setup-logic.mjs').Answers} given */
+/** @param {import('./lib/machines-setup-logic.mjs').Answers} given */
 async function askInTerminal(given) {
   // WHY: with no terminal a question never gets an answer.
   if (!process.stdin.isTTY) throw new Error('there is no terminal for the questions. Give --yes and the flags.')

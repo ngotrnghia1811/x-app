@@ -7,7 +7,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   addPortRow, checkName, checkTarget, checkTitle, chooseBlock, COMMIT_SUBJECT, defaultTitle, DOC_FILES,
-  editAgents, ignoreMachines, isExcluded, nameForms, newReadme, renameText, setPortBlock, usedBlocks,
+  editAgents, isExcluded, nameForms, newReadme, renameText, setPortBlock, usedBlocks,
 } from './new-app-logic.mjs'
 
 export const KIT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -121,7 +121,6 @@ export async function createApp(options) {
     renameTree(folder, nameForms(name, title))
     editFile(path.join(folder, 'packages', 'hub', 'src', 'config.ts'), (text) => setPortBlock(text, block))
     editFile(path.join(folder, 'AGENTS.md'), (text) => editAgents(text, name, target))
-    editFile(path.join(folder, '.gitignore'), ignoreMachines)
     fs.writeFileSync(path.join(folder, 'README.md'), newReadme(name, target))
     // WHY after the rename: the docs name the skeleton and other apps on purpose, so they stay as they are.
     fs.mkdirSync(path.join(folder, 'docs'), { recursive: true })

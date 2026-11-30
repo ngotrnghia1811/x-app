@@ -10,4 +10,5 @@ issues/
 .env.*
 .opencode-v2/
 *.log
+machines.json
 .DS_Store

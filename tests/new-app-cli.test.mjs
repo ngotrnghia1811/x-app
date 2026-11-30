@@ -30,7 +30,7 @@ describe('the new-app command', () => {
     assert.ok(printed >= block, result.stdout)
     assert.ok(result.stdout.includes(`Made x-demo ("Demo Pad") in ${dest}\n`), result.stdout)
     assert.ok(result.stdout.includes(`Added a row to the port table of ${guideline}.\n`), result.stdout)
-    assert.ok(result.stdout.includes(`Next steps:\n  cd ${dest}\n  pnpm install\n  pnpm run setup`), result.stdout)
+    assert.ok(result.stdout.includes(`Next steps:\n  cd ${dest}\n  pnpm install\n  pnpm machines`), result.stdout)
     assert.match(fs.readFileSync(guideline, 'utf8'), new RegExp(`^\\| x-demo \\| ${printed + 7} / ${printed + 8} \\| none \\|$`, 'm'))
     assert.equal(fs.readFileSync(path.join(dest, 'README.md'), 'utf8').split('\n')[2], 'x-demo replaces Demo.')
     assert.equal(git(dest, env, 'rev-list', '--count', 'HEAD'), '1')

@@ -13,7 +13,7 @@ import { KIT_GUIDELINE, KIT_ROOT } from './lib/new-app-run.mjs'
 // WHY 890 s: a check script ends within 900 s (guideline section 9), its cleanup too.
 const LIMIT_MS = 890_000
 const NAME = 'x-sample'
-const OLD_NAMES = /x-starter|X_STARTER|X Starter/
+const OLD_NAMES = /x-starter|X_STARTER|X Starter|xStarter|X-Starter/
 // WHY: the check reads no git config, so no hook and no signing prompt of the user runs.
 const GIT_ENV = { ...process.env, GIT_CONFIG_GLOBAL: os.devNull, GIT_CONFIG_NOSYSTEM: '1' }
 
@@ -125,7 +125,7 @@ await step('names', noSample, () => {
   const files = filesOf().filter((file) => !docs.includes(file))
   const stale = files.filter((file) => OLD_NAMES.test(`${file}\n${fs.readFileSync(path.join(sample, file), 'utf8')}`))
   if (stale.length > 0) throw new Error(`the old name is left in ${stale.join(', ')}`)
-  return `no skeleton name in ${files.length} files outside the 3 docs`
+  return `no skeleton name in ${files.length} files outside the 3 docs (5 spellings)`
 })
 await step('docs', noSample, () => {
   const missing = DOC_FILES.filter((doc) => !fs.existsSync(path.join(sample, 'docs', doc)))
@@ -133,7 +133,7 @@ await step('docs', noSample, () => {
   return DOC_FILES.join(', ')
 })
 await step('machines file', noSample, async () => {
-  if (fs.existsSync(path.join(sample, 'machines.json'))) throw new Error('machines.json exists, but only setup writes it')
+  if (fs.existsSync(path.join(sample, 'machines.json'))) throw new Error('machines.json exists, but only pnpm machines writes it')
   const ignored = await run('git', ['check-ignore', '--quiet', 'machines.json'], { env: GIT_ENV })
   if (ignored.code !== 0) throw new Error('git does not ignore machines.json in the sample')
   return 'machines.json does not exist, and git ignores it'

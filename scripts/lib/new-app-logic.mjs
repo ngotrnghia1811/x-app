@@ -1,8 +1,9 @@
 // @ts-check
 // The pure rules of "pnpm new-app" (Q-A 9.3, Q-A 9.4). No file work and no network here.
 
-// The three forms of the skeleton name in template/ (Q-A 4.2, Q-A 9.3).
-const SKELETON = { name: 'x-starter', env: 'X_STARTER', title: 'X Starter' }
+// The five forms of the skeleton name in template/ (Q-A 4.2, Q-A 9.3, Q-A 10.3).
+// "camel" is the name in code (xStarterDesktop). "dashed" is the name in a test text (X-Starter).
+const SKELETON = { name: 'x-starter', env: 'X_STARTER', title: 'X Starter', camel: 'xStarter', dashed: 'X-Starter' }
 export const FIRST_BLOCK = 17100
 export const DOC_FILES = ['x-app-guideline.md', 'replacement-method.md', 'question-bank.md']
 export const COMMIT_SUBJECT = (/** @type {string} */ name) => `chore: start ${name} from the x-app template`
@@ -41,38 +42,35 @@ export function checkTarget(target) {
 
 /** @param {string} name @param {string} [title] */
 export function nameForms(name, title = defaultTitle(name)) {
-  return { name, env: name.toUpperCase().replaceAll('-', '_'), title }
+  const words = name.slice(2).split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+  return { name, env: name.toUpperCase().replaceAll('-', '_'), title, camel: `x${words.join('')}`, dashed: ['X', ...words].join('-') }
 }
 
 /**
- * Replace the three skeleton forms in one pass, so that a new text is never renamed again.
+ * Replace the five skeleton forms in one pass, so that a new text is never renamed again.
  * WHY the borders: a form inside a longer word, such as "max-starter" or "x-starterkit", is another word.
  * A hyphen, a dot or an underscore is a border, as in "x-starter-shell" and "__X_STARTER_VERSION__".
+ * The camel form may continue with a capital letter, as in "xStarterDesktop", but not with a small letter, as in "xStarterkit".
  * @param {string} text @param {ReturnType<typeof nameForms>} forms
  */
 export function renameText(text, forms) {
-  const pattern = new RegExp(`(?<![A-Za-z0-9])(?:${SKELETON.name}|${SKELETON.env}|${SKELETON.title})(?![A-Za-z0-9])`, 'g')
-  return text.replace(pattern, (found) => (found === SKELETON.name ? forms.name : found === SKELETON.env ? forms.env : forms.title))
+  const whole = [SKELETON.name, SKELETON.env, SKELETON.title, SKELETON.dashed].join('|')
+  const pattern = new RegExp(`(?<![A-Za-z0-9])(?:(?:${whole})(?![A-Za-z0-9])|${SKELETON.camel}(?![a-z0-9]))`, 'g')
+  const byForm = new Map([
+    [SKELETON.name, forms.name], [SKELETON.env, forms.env], [SKELETON.title, forms.title], [SKELETON.dashed, forms.dashed], [SKELETON.camel, forms.camel],
+  ])
+  return text.replace(pattern, (found) => byForm.get(found) ?? found)
 }
 
 // ---- Copy ----
 
 // WHY the whole list of template/.gitignore: build output, logs and secrets of the kit never reach a new app.
-// "machines.json" holds the machines of the person who runs the kit, so setup writes a new one (Q-A 9.4).
+// "machines.json" holds the machines of the person who runs the kit, so pnpm machines writes a new one (Q-A 9.4).
 const EXCLUDED = new Set(['node_modules', 'dist', 'dist.next', 'dist.old', 'release', 'check-logs', 'issues', '.tls', '.env', '.opencode-v2', '.DS_Store', '.git', 'machines.json'])
 
 /** True when the copy leaves out a file or folder with this name. @param {string} entry */
 export function isExcluded(entry) {
   return EXCLUDED.has(entry) || entry.startsWith('.env.') || entry.endsWith('.log')
-}
-
-/**
- * The .gitignore of the new app. WHY: setup writes machines.json, and it holds the hosts of the user.
- * The template .gitignore does not name it, because the .gitignore of x-app does that for template/.
- * @param {string} text
- */
-export function ignoreMachines(text) {
-  return text.split('\n').includes('machines.json') ? text : `${text.replace(/\n?$/, '\n')}machines.json\n`
 }
 
 // ---- Port blocks (docs/x-app-guideline.md section 3) ----
@@ -156,8 +154,8 @@ export function newReadme(name, target) {
     goalLine(name, target),
     ...(target === undefined ? ['The intake step of `docs/replacement-method.md` fills in the target app.'] : []),
     '',
-    // WHY "pnpm run setup": "pnpm setup" is a command of pnpm that changes the shell file of the user.
-    '- Start with `pnpm install`, then `pnpm run setup`.',
+    // WHY "pnpm machines" and not "setup": "pnpm setup" is a command of pnpm that changes the shell file of the user (Q-A 10.2).
+    '- Start with `pnpm install`, then `pnpm machines`.',
     '- Check with `scripts/dev/cleanenv.sh pnpm typecheck && scripts/dev/cleanenv.sh pnpm test`.',
     '- Read the rules and the method in `docs/`.',
     '',
@@ -171,7 +169,7 @@ export function nextSteps(folder) {
     'Next steps:',
     `  cd ${quoted}`,
     '  pnpm install',
-    '  pnpm run setup     (type "run": "pnpm setup" is a command of pnpm itself)',
+    '  pnpm machines      (writes machines.json from your answers)',
     '  scripts/dev/cleanenv.sh pnpm typecheck && scripts/dev/cleanenv.sh pnpm test',
     'Then follow docs/replacement-method.md.',
   ]

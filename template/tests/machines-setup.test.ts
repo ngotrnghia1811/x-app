@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util'
 import { describe, expect, it } from 'vitest'
 import { checkDir, ROOT } from '../scripts/lib/check-lib.mjs'
 import { loadMachines } from '../scripts/lib/machines.mjs'
-import { answersFromFlags, askMissing, checkMachines, QUESTIONS, SETUP_OPTIONS } from '../scripts/lib/setup-logic.mjs'
+import { answersFromFlags, askMissing, checkMachines, QUESTIONS, SETUP_OPTIONS } from '../scripts/lib/machines-setup-logic.mjs'
 
 const good = { hubHost: 'hub-box.local', macs: ['laptop', 'desk'], linux: ['tower'], lanInterface: 'lan0' }
 const flags = ['--hub-host', 'hub-box.local', '--mac', 'laptop', '--mac', 'desk', '--linux', 'tower', '--lan-interface', 'lan0']
@@ -73,15 +73,15 @@ describe('setup questions', () => {
 describe('the setup script', () => {
   // WHY a copy of scripts/: setup writes machines.json at the root of its own repo. The copy keeps the real root clean.
   function repo() {
-    const root = checkDir('setup')
+    const root = checkDir('machines-setup')
     fs.cpSync(path.join(ROOT, 'scripts'), path.join(root, 'scripts'), { recursive: true })
-    const run = (...args: string[]) => spawnSync(process.execPath, [path.join(root, 'scripts', 'setup.mjs'), ...args], { input: '', encoding: 'utf8' })
+    const run = (...args: string[]) => spawnSync(process.execPath, [path.join(root, 'scripts', 'machines-setup.mjs'), ...args], { input: '', encoding: 'utf8' })
     return { file: path.join(root, 'machines.json'), run }
   }
 
   it('is the setup script of package.json', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
-    expect(pkg.scripts.setup).toBe('node scripts/setup.mjs')
+    expect(pkg.scripts.machines).toBe('node scripts/machines-setup.mjs')
   })
 
   it('writes a machines file that the other scripts load', () => {

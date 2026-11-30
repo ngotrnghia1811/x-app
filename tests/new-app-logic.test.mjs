@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import {
-  addPortRow, checkName, checkTarget, checkTitle, chooseBlock, defaultTitle, editAgents, goalLine, ignoreMachines, isExcluded,
+  addPortRow, checkName, checkTarget, checkTitle, chooseBlock, defaultTitle, editAgents, goalLine, isExcluded,
   nameForms, newReadme, nextSteps, renameText, setPortBlock, usedBlocks,
 } from '../scripts/lib/new-app-logic.mjs'
 
@@ -43,9 +43,9 @@ describe('app names', () => {
     assert.throws(() => checkName('x-starter'), /is the skeleton itself/)
   })
 
-  it('makes the three forms and the default title', () => {
-    assert.deepEqual(nameForms('x-notes'), { name: 'x-notes', env: 'X_NOTES', title: 'X Notes' })
-    assert.deepEqual(nameForms('x-my-notes-2'), { name: 'x-my-notes-2', env: 'X_MY_NOTES_2', title: 'X My Notes 2' })
+  it('makes the five forms and the default title', () => {
+    assert.deepEqual(nameForms('x-notes'), { name: 'x-notes', env: 'X_NOTES', title: 'X Notes', camel: 'xNotes', dashed: 'X-Notes' })
+    assert.deepEqual(nameForms('x-my-notes-2'), { name: 'x-my-notes-2', env: 'X_MY_NOTES_2', title: 'X My Notes 2', camel: 'xMyNotes2', dashed: 'X-My-Notes-2' })
     assert.equal(defaultTitle('x-2do'), 'X 2do')
     assert.equal(nameForms('x-notes', 'Paper Notes').title, 'Paper Notes')
   })
@@ -88,7 +88,18 @@ describe('the renamer', () => {
   })
 
   it('leaves other spellings alone', () => {
-    const words = 'x-Starter X-STARTER x_starter xStarterDesktop'
+    const words = 'x-Starter X-STARTER x_starter XStarter xstarter x-STARTER'
+    assert.equal(renameText(words, forms), words)
+  })
+
+  it('replaces the camel form in code and the dashed form in a test text (Q-A 10.3)', () => {
+    assert.equal(renameText('window.xStarterDesktop xStarterPresented xStarter', forms), 'window.xNotesDesktop xNotesPresented xNotes')
+    assert.equal(renameText("it.each(['', 'X-Starter', 'X-Starter-Pro'])", forms), "it.each(['', 'X-Notes', 'X-Notes-Pro'])")
+    assert.equal(renameText('xStarter x-starter X-Starter', nameForms('x-my-notes')), 'xMyNotes x-my-notes X-My-Notes')
+  })
+
+  it('leaves a camel form inside a longer word alone', () => {
+    const words = 'xStarterkit xStarter2 axStarter maxStarter'
     assert.equal(renameText(words, forms), words)
   })
 
@@ -114,10 +125,8 @@ describe('the copy filter', () => {
     for (const entry of ['node_modules', 'dist', 'check-logs', 'release', '.opencode-v2', 'machines.json', '.tls', '.git']) assert.equal(isExcluded(entry), true, entry)
   })
 
-  it('makes git ignore the machines file in the new app, once', () => {
-    assert.equal(ignoreMachines('node_modules/\n'), 'node_modules/\nmachines.json\n')
-    assert.equal(ignoreMachines('node_modules/'), 'node_modules/\nmachines.json\n')
-    assert.equal(ignoreMachines('machines.json\nnode_modules/\n'), 'machines.json\nnode_modules/\n')
+  it('names the machines file in the template .gitignore, so that every new app ignores it (Q-A 10.3)', () => {
+    assert.equal(ignored.filter((line) => line === 'machines.json').length, 1)
   })
 
   it('keeps the files of the app', () => {
@@ -193,7 +202,7 @@ describe('the texts of the new app', () => {
     const lines = newReadme('x-notes', 'Notion').split('\n')
     assert.deepEqual(lines.slice(0, 3), ['# x-notes', '', 'x-notes replaces Notion.'])
     const body = lines.slice(3).join('\n')
-    for (const word of ['pnpm install', 'pnpm run setup', 'scripts/dev/cleanenv.sh pnpm typecheck && scripts/dev/cleanenv.sh pnpm test', '`docs/`']) assert.ok(body.includes(word), word)
+    for (const word of ['pnpm install', 'pnpm machines', 'scripts/dev/cleanenv.sh pnpm typecheck && scripts/dev/cleanenv.sh pnpm test', '`docs/`']) assert.ok(body.includes(word), word)
     assert.ok(!body.includes('intake'))
   })
 
@@ -224,6 +233,6 @@ describe('the texts of the new app', () => {
     assert.equal(nextSteps('/tmp/x-notes')[1], '  cd /tmp/x-notes')
     assert.equal(nextSteps("/tmp/my apps/o'x")[1], "  cd '/tmp/my apps/o'\\''x'")
     const text = nextSteps('/tmp/x-notes').join('\n')
-    assert.match(text, /pnpm install\n.*pnpm run setup.*\n.*cleanenv\.sh pnpm typecheck && scripts\/dev\/cleanenv\.sh pnpm test\n.*docs\/replacement-method\.md/)
+    assert.match(text, /pnpm install\n.*pnpm machines.*\n.*cleanenv\.sh pnpm typecheck && scripts\/dev\/cleanenv\.sh pnpm test\n.*docs\/replacement-method\.md/)
   })
 })

@@ -26,7 +26,7 @@ describe('paths named in AGENTS.md', () => {
     expect(named.length).toBeGreaterThan(5)
     const missing = named.filter((p) => {
       if (COPIED_BY_NEW_APP.includes(p) || ignored.includes(p)) return false
-      // WHY machines.json: setup writes it from the intake answers, and the repo ships machines.example.json (Q-A 2.3 D3).
+      // WHY machines.json: pnpm machines writes it from the intake answers, and the repo ships machines.example.json (Q-A 2.3 D3).
       if (p === 'machines.json') return !fs.existsSync(path.join(ROOT, 'machines.example.json'))
       // A glob names the folder before its first star.
       const plain = p.split('*')[0] ?? p
