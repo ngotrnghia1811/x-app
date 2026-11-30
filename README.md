@@ -36,6 +36,13 @@ The owner built four x-apps before this kit. Each one is its own repo, next to t
 
 Each app has a short page in `docs/apps/`.
 
+The public repos, where `ngotrnghia1811` is the GitHub login of the owner:
+
+- https://github.com/ngotrnghia1811/x-editor
+- https://github.com/ngotrnghia1811/x-pdf
+- https://github.com/ngotrnghia1811/x-habit
+- https://github.com/ngotrnghia1811/x-browser
+
 This kit collects what the four apps taught.
 `docs/lessons.md` holds the incidents behind each rule, and a table of how the four apps differ.
 This repo reads the four apps as references. It never writes to them.
@@ -55,7 +62,7 @@ This repo reads the four apps as references. It never writes to them.
   - `packages/hub`: the sync hub.
   - `packages/desktop`: the Electron shell for the Mac and Linux.
   - `scripts/`: the checks, the machine setup and the install scripts.
-- `scripts/`: `new-app.mjs` and `check-template.mjs`, with their parts in `lib/`.
+- `scripts/`: `new-app.mjs`, `check-template.mjs` and `export-public.mjs`, with their parts in `lib/`.
 - `tests/`: the tests of `scripts/`.
 
 The root `package.json` has no dependencies. You need Node 20.19 or newer, and pnpm.
@@ -156,6 +163,15 @@ So a check never touches your real data.
 Each step prints `PASS`, `FAIL` or `SKIP`. A `SKIP` counts as a failure.
 The checks run in headless browsers or hidden windows, so they never take the focus from you.
 
+## Publish the apps
+
+`pnpm export:public` makes a clean public copy of each app, in `../x-public/<app>`.
+Each copy is a new git repo with one commit of the last committed code. It has no remote.
+The command drops private folders, replaces personal words and adds a `LICENSE`.
+It stops when a personal word is left. Add `--dry-run` to see the plan first.
+The list of personal words is a local JSON file. It stays outside this kit, by default in `../x-public/scrub.local.json`.
+Push a copy only after the owner OKs the report.
+
 ## Devices
 
 ![The hub, the devices and the parts of one app](docs/figures/parts-and-devices.svg)
@@ -202,8 +218,9 @@ Built, but not verified yet:
 - Keep personal detail out of `docs/` and `template/`. That means host names, user paths, emails, IP addresses and account names.
 - Add no library without a measured reason and a license check.
 - Keep every check out of your sight, and away from your real data.
-- Do not push. This is a local git repo with no remote.
-- Never write into x-editor, x-pdf, x-habit or x-browser. Read them only.
+- Do not push from a working repo. This is a local git repo with no remote.
+- Push a public copy only after the owner OKs its report.
+- Never write into x-editor, x-pdf, x-habit or x-browser. Read them only. Write public copies only into `../x-public/<app>`.
 
 ## License
 
