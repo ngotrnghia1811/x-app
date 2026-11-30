@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 590" width="720" height="590" font-family="system-ui, sans-serif" role="img">
+  <title>Start a new app</title>
+  <desc>Run pnpm new-app x-notes. The script checks the name, copies the skeleton and 3 docs, renames the skeleton, picks ten free ports from 17100 and makes one first git commit. Then run pnpm install, pnpm machines and the tests. Last, hand the repo to your agent.</desc>
+  <style>
+    text { fill: #111111; font-size: 15px; text-anchor: middle; }
+    .main { font-size: 17px; font-weight: 600; }
+    .cmd { fill: #e8efff; stroke: #1d4ed8; stroke-width: 2; }
+    .step { fill: #ffffff; stroke: #666666; stroke-width: 1.5; }
+    .you { fill: #fff3e0; stroke: #b45309; stroke-width: 2; }
+    .arrow { stroke: #555555; stroke-width: 2; marker-end: url(#head); }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect width="720" height="590" fill="#fafafa"/>
+
+  <rect class="cmd" x="110" y="20" width="500" height="46" rx="10"/>
+  <text class="main" x="360" y="49">pnpm new-app x-notes --target "Notion"</text>
+  <path class="arrow" d="M360 66V90"/>
+
+  <rect class="step" x="110" y="92" width="500" height="150" rx="10"/>
+  <text class="main" x="360" y="118">The script</text>
+  <text x="360" y="143">Checks the name</text>
+  <text x="360" y="165">Copies the skeleton and 3 docs</text>
+  <text x="360" y="187">Renames the skeleton</text>
+  <text x="360" y="209">Picks ten free ports from 17100</text>
+  <text x="360" y="231">Makes one first git commit</text>
+  <path class="arrow" d="M360 242V266"/>
+
+  <rect class="cmd" x="110" y="268" width="500" height="56" rx="10"/>
+  <text class="main" x="360" y="292">pnpm install</text>
+  <text x="360" y="314">In the new folder ../x-notes</text>
+  <path class="arrow" d="M360 324V348"/>
+
+  <rect class="cmd" x="110" y="350" width="500" height="56" rx="10"/>
+  <text class="main" x="360" y="374">pnpm machines</text>
+  <text x="360" y="396">Writes machines.json, which git ignores</text>
+  <path class="arrow" d="M360 406V430"/>
+
+  <rect class="cmd" x="110" y="432" width="500" height="56" rx="10"/>
+  <text class="main" x="360" y="456">scripts/dev/cleanenv.sh pnpm test</text>
+  <text x="360" y="478">A safe check</text>
+  <path class="arrow" d="M360 488V512"/>
+
+  <rect class="you" x="110" y="514" width="500" height="56" rx="10"/>
+  <text class="main" x="360" y="538">Hand the repo to your agent</text>
+  <text x="360" y="560">It follows docs/replacement-method.md</text>
+</svg>
