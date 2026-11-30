@@ -2,6 +2,14 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-29 README for people
+
+- Rewrite `README.md` in plain words for the owner and any new user (Q-A 10.5). An aki-human-write job wrote it.
+  - It holds the idea, the four apps, the file list, a walk-through of `pnpm new-app x-notes --target "Notion"`, the five phases, the checks, the devices and the status.
+  - I checked each script name against `package.json` and `template/package.json`, each named file on disk, and the root `pnpm test` (49 passed).
+  - A scan found no personal detail, no contraction, no semicolon and no em-dash.
+- Not verified: every command in the walk-through after `pnpm new-app` on a real machine.
+
 ## 2026-11-29 Fixes after the accept of P7
 
 - Rename the machines script from `setup` to `pnpm machines` (Q-A 10.2).
