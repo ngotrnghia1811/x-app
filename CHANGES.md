@@ -12,6 +12,10 @@ One entry for each unit, newest first. Each entry names the unit, the Q-A record
   - The facts come from files in each app repo and from the x-app docs. The app repos stayed read-only.
 - Add 2 lines to the Guidelines section of `AGENTS.md`.
 - Last commit before this entry: faba7f6.
+- Checked after the job: I rendered each figure in headless Chromium and saw no overlap or cut-off text.
+  - Root `pnpm test` passed 49 tests. Scans for personal detail, semicolons, em-dashes and contractions found nothing.
+  - Every README link to `docs/apps/` and `docs/figures/` points to a file that exists.
+- Open point for the next session: a reader may expect the Linux app to sync with a hub on a Mac. The skeleton does not do that (Q-A 7.2, Q-A 9.2).
 - Not verified: how a Markdown viewer shows the figures, and each app feature in a running app.
 
 ## 2026-11-29 README for people
