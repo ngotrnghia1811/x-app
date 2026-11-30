@@ -311,7 +311,7 @@ Measured facts of the family, 2026-11-21 and 2026-11-27:
 - `docs/mockup.html` holds the look-only mockup.
 - Plain path only: `docs/decisions.md` and `docs/plan.md` (Q-A 2.3).
 - `machines.json` holds the machines of the owner.
-- `.gitignore` lists `.tls/`, `check-logs/`, `release/`, `issues/`, `.opencode-v2/`, `node_modules/`, `dist/`, `.env`.
+- `.gitignore` lists `.tls/`, `check-logs/`, `release/`, `issues/`, `.opencode-v2/`, `node_modules/`, `dist/`, `.env`, `machines.json` (Q-A 10.3).
 
 ### 7.2 CHANGES.md entry
 
@@ -479,8 +479,8 @@ Harness rules:
    - `--guideline <file>` names another file that holds the table. Tests use it.
    - It makes one first commit and no remote. It installs and starts nothing (Q-A 9.3, Q-A 9.4).
 2. Follow `docs/replacement-method.md`: intake, inventory, baseline, walk, data import.
-3. Run `pnpm install`, then `pnpm run setup`. It writes `machines.json` from the intake answers (Q-A 9.4).
-   - Always type `run`. `pnpm setup` can run the setup command of pnpm itself, which changes your shell file.
+3. Run `pnpm install`, then `pnpm machines`. It writes `machines.json` from the intake answers (Q-A 9.4, Q-A 10.2).
+   - Never name a script `setup`. `pnpm setup` runs a command of pnpm itself, which changes your shell file.
 4. Run the version survey. Store the reference. Check licenses.
 5. Build the risk spike. Run it on the real device.
 6. Write the ADR with the baseline and the budget. Draw the architecture diagram.

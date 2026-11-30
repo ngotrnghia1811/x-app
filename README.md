@@ -24,7 +24,7 @@ The kit helps an agent to develop the app, to optimize its disk and RAM use, and
 2. The agent runs `pnpm new-app x-notes --target "<app>"` in this repo. It makes the new repo next to this one.
    - `docs/x-app-guideline.md`, section 12, lists the flags and the next steps.
    - Commit the new row of the port table in this repo.
-3. In the new repo, run `pnpm install`, then `pnpm run setup`. Type `run`, because `pnpm setup` can mean a pnpm command.
+3. In the new repo, run `pnpm install`, then `pnpm machines`.
 4. The agent follows `docs/replacement-method.md`: intake, inventory, baseline, walk, data import.
 5. You answer question batches. Each answer is a decision with a record number.
 6. The agent builds the app from the skeleton, one unit at a time.

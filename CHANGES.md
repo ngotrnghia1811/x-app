@@ -2,6 +2,21 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-29 Fixes after the accept of P7
+
+- Rename the machines script from `setup` to `pnpm machines` (Q-A 10.2).
+  - `pnpm setup` is a command of pnpm. It ran instead of our script and could change a shell file.
+  - Files: `template/scripts/machines-setup.mjs`, `template/scripts/lib/machines-setup-logic.mjs` and `template/tests/machines-setup.test.ts`.
+  - This replaces the name in the P7 entry below.
+- Rename 2 more spellings in a new app: `xStarter` becomes `xNotes` and `X-Starter` becomes `X-Notes` (Q-A 10.3).
+  - `xStarterDesktop` becomes `xNotesDesktop`. `xStarterkit` stays, because a small letter continues the word.
+  - `check:template` now looks for 5 spellings.
+- Put `machines.json` in `template/.gitignore` and drop the append in `new-app` (Q-A 10.3). One rule in one place.
+- Verification: `pnpm test` in the root passed 49 tests. Template typecheck passed. 247 template tests passed.
+  - `pnpm check:template` printed 12 `PASS` lines and a final `PASS`.
+  - Break runs failed as planned: camel form off (2 of 49), dashed form off (2 of 49), ignore line off (7 of 49).
+- Not verified: Node 20, pnpm 10 or 11, Linux, and a real run into `../<name>` with the real port table.
+
 ## 2026-11-29 Unit P7 new-app script and check:template
 
 - Add `pnpm new-app <name>` in a new root `package.json` with no dependency (Q-A 9.3).
