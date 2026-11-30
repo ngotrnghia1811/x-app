@@ -8,6 +8,7 @@
   "scripts": {
     "new-app": "node scripts/new-app.mjs",
     "check:template": "node scripts/check-template.mjs",
+    "export:public": "node scripts/export-public.mjs",
     "test": "node --test \"tests/*.test.mjs\""
   }
 }
