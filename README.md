@@ -165,12 +165,15 @@ The checks run in headless browsers or hidden windows, so they never take the fo
 
 ## Publish the apps
 
-`pnpm export:public` makes a clean public copy of each app, in `../x-public/<app>`.
-Each copy is a new git repo with one commit of the last committed code. It has no remote.
-The command drops private folders, replaces personal words and adds a `LICENSE`.
-It stops when a personal word is left. Add `--dry-run` to see the plan first.
+`pnpm export:public` makes a clean public copy of each app, in `../x-public/<app>`, with one commit and no remote.
+`pnpm export:public:history` keeps the whole history of the current branch, in `../x-public/history/<app>`.
+It replaces each old binary file by its newest version, because a binary file cannot be scrubbed.
+Both commands drop private folders, replace personal words and add a `LICENSE`. They stop when a personal word is left. Add `--dry-run` to see the plan first.
 The list of personal words is a local JSON file. It stays outside this kit, by default in `../x-public/scrub.local.json`.
-Push a copy only after the owner OKs the report.
+To update a copy, run the history command again. Old commit ids stay the same and new commits add to the end.
+A change of a binary file or of the scrub file changes the ids from the first commit that it touches.
+The report ends with "a plain push works" or "a force push is needed". The new copy keeps the old `origin` URL.
+For a plain push, run `git push` in the copy. For a force push, ask the owner first. Push a copy only after the owner OKs the report.
 
 ## Devices
 
