@@ -21,7 +21,8 @@ const bin = (...tail) => Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, ...tail])
 const [LOGO1, LOGO2, LOGO3, LOGO4, OLD] = [bin(1), bin(2), bin(3), bin(4), bin(9)]
 
 const env = { ...gitEnv({ name: 'Source Author', email: 'source@example.org' }), GIT_OPTIONAL_LOCKS: '0' }
-const run = (...args) => spawnSync(process.execPath, [path.join(KIT_ROOT, 'scripts', 'export-public.mjs'), ...args], { env, encoding: 'utf8' })
+// A run takes about one second. The timeout turns a hang into a failure.
+const run = (...args) => spawnSync(process.execPath, [path.join(KIT_ROOT, 'scripts', 'export-public.mjs'), ...args], { env, encoding: 'utf8', timeout: 60_000 })
 const writeScrub = (extra = {}) => {
   const file = path.join(tempFolder(), 'scrub.json')
   fs.writeFileSync(file, JSON.stringify({ ...SCRUB, ...extra }))
@@ -278,6 +279,24 @@ describe('the export-public command with --history', () => {
     assert.match(result.stdout, new RegExp(`^ {2}secret-like: aws access key in source commit ${id} tests/key\\.test\\.ts:2, length 20$`, 'm'))
     assert.equal(result.stdout.includes(secret), false)
     assert.equal(result.stderr.includes(secret), false)
+  })
+
+  it('copies an empty file and an empty commit message', () => {
+    const sources = tempFolder()
+    const { repo } = makeSource(sources)
+    commit(repo, 9, 'empty file', { 'src/empty.ts': '' })
+    put(repo, { 'src/n.ts': 'export const N = 1\n' })
+    git(repo, env, 'add', '-A', '-f')
+    git(repo, env, 'commit', '-q', '--allow-empty-message', '-m', '')
+    const out = path.join(tempFolder(), 'hist')
+
+    const result = run('--history', '--src', sources, '--out', out, '--scrub', writeScrub(), '--only', 'x-demo')
+
+    assert.equal(result.status, 0, `${result.stderr} (signal ${result.signal})`)
+    const copy = path.join(out, 'x-demo')
+    assert.equal(git(copy, env, 'show', 'HEAD:src/empty.ts'), '')
+    assert.equal(git(copy, env, 'log', '-1', '--format=%B'), '')
+    assert.equal(git(copy, env, 'rev-list', '--count', 'HEAD'), '8')
   })
 
   it('stops on a wrong call with exit code 1', () => {

@@ -3,6 +3,7 @@
 // A source repo is read with read-only git commands. The new repo gets every new blob, tree and commit.
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { dropReason, findHits, isBinary, licenseText, patchReadme, scrubName, scrubText } from './export-core.mjs'
 import {
@@ -25,9 +26,33 @@ function cleanEnv(extra = {}) {
   return { ...env, ...NO_CONFIG, ...extra }
 }
 
+/** @type {string | null} */
+let inputFolder = null
+
+/**
+ * A file that holds the input of one git call. It lives in the temp folder of the system until the run ends.
+ * WHY a file: with an input pipe, Node did not close the pipe now and then, and git waited for ever (seen in 3 of 8 runs).
+ */
+function inputFile() {
+  if (inputFolder === null) {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'x-app-export-'))
+    inputFolder = folder
+    process.on('exit', () => fs.rmSync(folder, { recursive: true, force: true }))
+  }
+  return path.join(inputFolder, 'input')
+}
+
 /** @param {string} folder @param {string[]} args @param {{ env?: NodeJS.ProcessEnv, input?: string | Buffer }} [options] */
 function gitRun(folder, args, { env = cleanEnv(), input } = {}) {
-  return execFileSync('git', args, { cwd: folder, env, input, maxBuffer: 1 << 30, stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] })
+  if (input === undefined) return execFileSync('git', args, { cwd: folder, env, maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'pipe'] })
+  const file = inputFile()
+  fs.writeFileSync(file, input)
+  const fd = fs.openSync(file, 'r')
+  try {
+    return execFileSync('git', args, { cwd: folder, env, maxBuffer: 1 << 30, stdio: [fd, 'pipe', 'pipe'] })
+  } finally {
+    fs.closeSync(fd)
+  }
 }
 
 /** @param {string} folder @param {string[]} args @param {{ env?: NodeJS.ProcessEnv, input?: string | Buffer }} [options] */
