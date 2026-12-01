@@ -2,6 +2,32 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-12-01 History mode for the public copies (P12.1)
+
+- Add `pnpm export:public:history` (Q-A 2:5.2, Q-A 2:5.5). It makes a new git repo with the whole scrubbed history of the current branch of each app.
+  - The default output folder is `../x-public/history`. The one-commit copies in `../x-public/<app>` stay as they are.
+  - It walks every commit from HEAD, merges included, and builds each commit with git plumbing. It never writes into the source repo.
+  - Each commit uses the drop list, the text scrub and the file name scrub of the snapshot mode. The commit message gets the same scrub.
+  - A binary file is replaced in every commit by its newest version at HEAD. If HEAD has no binary file at that path, the export drops the file and lists it.
+  - Every commit gets the `LICENSE` and the README patch. So a later source commit never changes an older id.
+  - The author and the committer of each commit are the owner. The original dates stay.
+  - A commit that changes nothing after the drop is pruned.
+  - The ids are the same on every run. New source commits only add to the end. A change of a binary file at HEAD or of the scrub file changes the ids from the first commit that it touches.
+  - The export scans every unique blob, every path, every message and every author field of all commits. A hit stops that app. The report names the source commit id.
+  - A second scan lists secret-like text (key and token shapes) with kind, path, line and length, never the value. It only reports.
+  - It makes sure that the tip tree equals the tree of a snapshot export, and that each binary path has one blob only.
+  - It copies the `origin` URL of the old output repo, never pushes, and prints if a plain push works or a force push is needed.
+  - Flags are the same as in the snapshot mode, plus `--history`. A dry run writes nothing.
+- Fix: a pipe for the input of a git command sometimes never closed, so a run hung. The input now goes through a file in the temp folder.
+- Files: `scripts/export-public.mjs`, `scripts/lib/export-history-core.mjs`, `scripts/lib/export-history-run.mjs`, `scripts/lib/export-run.mjs` (two exports), `package.json`, `README.md`, `tests/export-history-core.test.mjs` and `tests/export-history.test.mjs`.
+- Last commit before this entry: fc80ad9.
+- Checked after the job: root `pnpm test` passed 120 tests (87 old, 33 new). A real history export ran for x-habit, x-pdf, x-browser and x-editor with 0 scrub hits.
+  - The tip tree equals the snapshot tree. The ids were the same on a second run. A rerun of an old copy reported that a plain push works.
+  - Two hand breaks failed tests: no binary replacement (7 failures) and no message scrub (6 failures).
+- Open point: the x-app history has 4 scrub hits. Source commit 13131a4 has the owner token in plain prose in the README. A later commit fixed it, but the old commit stays. The owner decides how to treat it.
+- Open point: x-editor has 22 secret-like findings. They are fake keys in redaction tests.
+- Not verified: another machine or Linux, other Node and git versions, a real push, symlinks or submodules in real data, non-UTF-8 names, and a cold disk run.
+
 ## 2026-11-30 Five apps published on GitHub (P11)
 
 - Publish the five apps as public GitHub repos, each with one commit and an MIT license (Q-A 2:1.3, Q-A 2:1.4, Q-A 2:3.3).
