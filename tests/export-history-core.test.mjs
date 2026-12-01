@@ -215,12 +215,14 @@ describe('the report', () => {
 })
 
 describe('the scan of a whole history', () => {
+  // Two parts, so that the scan of the kit itself finds no key in this file.
+  const FAKE_KEY = `${'GOCSPX'}-abc123`
   const blobs = new Map([
     ['t1', Buffer.from('plain text\n')],
     ['t2', Buffer.from('a line\nthe host is alice-pc\n')],
     ['b1', Buffer.concat([Buffer.from([0, 1, 2]), Buffer.from('at 10.9.8.7 here')])],
     ['b2', Buffer.from([0, 9, 9])],
-    ['t3', Buffer.from('key GOCSPX-abc123\n')],
+    ['t3', Buffer.from(`key ${FAKE_KEY}\n`)],
   ])
   const readBlobs = (ids, each) => ids.forEach((id) => each(id, blobs.get(id)))
 
@@ -250,7 +252,7 @@ describe('the scan of a whole history', () => {
 
   it('reports a secret-like text with kind, place and length but not the value', () => {
     const scan = scanHistory({ rules, readBlobs, commits: [{ short: 'ccccccc', message: 'ok\n', files: new Map([['tests/k.ts', 't3']]) }] })
-    assert.deepEqual(scan.secrets, [{ kind: 'google client secret', short: 'ccccccc', path: 'tests/k.ts', line: 1, length: 'GOCSPX-abc123'.length }])
+    assert.deepEqual(scan.secrets, [{ kind: 'google client secret', short: 'ccccccc', path: 'tests/k.ts', line: 1, length: FAKE_KEY.length }])
     assert.deepEqual(scan.leftovers, [])
   })
 
