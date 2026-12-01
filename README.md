@@ -180,7 +180,7 @@ Each device is optional. Use the ones that you have.
 
 - Mac: an Electron app. `pnpm install:mac` builds it from the HEAD commit, so commit first. It keeps one backup and rolls back on a failure.
 - iPad and phone: the web app, installed over HTTPS from the hub. Run `pnpm cert` once to make the certificate with mkcert. Then open the hub address, install the CA file from its `/setup` page, and use Add to Home Screen.
-- Linux: an AppImage. `pnpm install:linux` sends the repo to the Linux machine over SSH and builds it there.
+- Linux: an AppImage. `pnpm install:linux` sends the repo to the Linux machine over SSH and builds it there. The Mac and Linux apps each use a hub on their own machine, so Linux does not sync with the hub on the Mac.
 - The hub: `scripts/install-hub-service.sh` installs it as a background service on the Mac.
 
 All machine names come from `machines.json`. `template/machines.example.json` shows its shape, with placeholders such as `<hub-host>`.
