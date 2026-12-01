@@ -5,7 +5,7 @@ x-app is a kit to build a personal replacement for an app that you use now. It h
 ## Never
 
 - Do not write into `/Users/you/git_repo/x-editor`, `/Users/you/git_repo/x-pdf`, `/Users/you/git_repo/x-habit` or `/Users/you/git_repo/x-browser`. Read them only. Other sessions work there.
-- Write the public copies of the five apps only into `/Users/you/git_repo/x-public/<app>` (Q-A 2:1.2).
+- Write the public copies of the five apps only inside `/Users/you/git_repo/x-public/` (Q-A 2:1.2, Q-A 2:5.2).
 - Do not import code from an x-app. Copy and adapt it.
 - Do not put personal detail in `docs/` or `template/`: no host names, user paths, emails, IP addresses or account names. Use placeholders that the setup step fills (Q-A 1.3).
 - Do not read, print or commit the files in `.tls/`, `.env` or any token file.
