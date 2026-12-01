@@ -2,6 +2,18 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-11-30 Five apps published on GitHub (P11)
+
+- Publish the five apps as public GitHub repos, each with one commit and an MIT license (Q-A 2:1.3, Q-A 2:1.4, Q-A 2:3.3).
+  - The repos are x-app, x-editor, x-pdf, x-habit and x-browser, under the owner login. Branch `main`.
+  - The old private x-editor repo is now `x-editor-private`. Its origin URL in the x-editor working repo points to the new name (Q-A 2:2.1).
+- Change `AGENTS.md`: write the public copies only into `../x-public/<app>`, and push a copy only after the user OKs its report (Q-A 2:1.2, Q-A 2:1.7).
+- Change the scrub file: only the emails of the owner change. The site name `gmail.com` stays (Q-A 2:3.2).
+- Fix the x-editor screenshot `docs/images/files.png` in the x-editor session. It showed real machine names. Commit 6415694 in x-editor (Q-A 2:3.1).
+- Checked after the push: the GitHub API shows 1 commit, the no-reply author and the MIT license for each repo. Each local copy matches its remote head.
+- Open point: the export makes a new repo with one commit on each run. A later push of an updated copy needs a force push or a changed export.
+- Not verified: images of the other three apps by eye, packaging, window checks, Linux, and a clone of each public repo on another machine.
+
 ## 2026-11-30 Export script and five public copies (P11.1)
 
 - Add `pnpm export:public` (Q-A 2:1.2, Q-A 2:1.3, Q-A 2:1.5, Q-A 2:2.2). It makes one public copy of each app in `../x-public/<app>`.
