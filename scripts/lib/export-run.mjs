@@ -43,7 +43,7 @@ export function readScrub(file) {
 }
 
 /** @param {string} child @param {string} parent */
-function isInside(child, parent) {
+export function isInside(child, parent) {
   const relative = path.relative(parent, child)
   return relative === '' || (relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative))
 }
@@ -61,7 +61,7 @@ function listFiles(root, below = '') {
  * Write the files of one commit into a folder.
  * @param {string} source @param {string} sha @param {string} folder @param {string} tarFile
  */
-function archiveInto(source, sha, folder, tarFile) {
+export function archiveInto(source, sha, folder, tarFile) {
   fs.mkdirSync(folder, { recursive: true })
   git(source, ['archive', '--format=tar', '-o', tarFile, sha])
   execFileSync('tar', ['-xf', tarFile, '-C', folder], { stdio: ['ignore', 'pipe', 'pipe'] })
