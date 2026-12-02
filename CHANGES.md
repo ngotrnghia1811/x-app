@@ -2,6 +2,19 @@
 
 One entry for each unit, newest first. Each entry names the unit, the Q-A records and the last commit, and ends with a "Not verified" line.
 
+## 2026-12-01 First full-history push of the five public repos (P12)
+
+- Force push the scrubbed full history of x-app, x-editor, x-pdf, x-habit and x-browser over the one-commit repos (Q-A 2:5.2, Q-A 2:1.7). The user OKed the scan report (Q-A 2:6.2).
+  - Source of each push: `../x-public/history/<app>`. Each push used `git push --force-with-lease` against the known GitHub tip.
+  - GitHub now shows 55 commits for x-app, 428 for x-editor, 188 for x-pdf, 56 for x-habit and 108 for x-browser.
+  - Old picture versions of x-editor (33 paths) are replaced by the newest version. The other apps have one version of each picture.
+  - The tags and the other branch of x-editor are not published.
+- The README of x-editor, x-pdf, x-habit and x-browser is the new 5-minute intro, and the old text is `docs/manual.md` (Q-A 2:5.3, Q-A 2:5.4).
+- The one old x-app commit `13131a4` keeps the login of the owner in one README sentence. The local scrub file of the owner allows that phrase (Q-A 2:6.3).
+- Update rule (Q-A 2:6.4): after a clean scan and a plain push, the agent pushes and reports. The agent asks first when a picture is new or changed, or when a force push is needed.
+- Checked after the push: each GitHub tip equals the local tip, each repo has the no-reply author, the MIT license and no `.env`, `.tls`, `check-logs`, `.opencode`, `issues` or `release` path. The private repo is still private.
+- Not verified: a clone on another machine, the pictures of x-pdf, x-habit and x-browser by eye, and a second push that adds new commits.
+
 ## 2026-12-01 History mode for the public copies (P12.1)
 
 - Add `pnpm export:public:history` (Q-A 2:5.2, Q-A 2:5.5). It makes a new git repo with the whole scrubbed history of the current branch of each app.
